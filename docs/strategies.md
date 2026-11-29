@@ -69,7 +69,7 @@ UiLayout, UiFlowLayout, UiGridLayout and UiStartEndLayout support `uiLayoutDensi
 Density does not resize controls, change typography or content padding, or separate UiRegionLayout allocations. Nested layouts honor logical targets, depth, stopAt and query barriers without inherited CSS density. See `@uninterface/uninterface` documentation at `docs/guides/layout-density.md`. Shared DOM tests verify all levels, restoration, scoped barriers and retained input state/focus; browser geometry is a separate acceptance check.
 
 UiSpacer in UiFlowLayout preserves the selected peer gap
-(`layout.flow-spacer.v1`). Input-frame spacers require `input.frame.sizing.v1`.
+(`layout.flow-spacer.v1`). Input-frame spacers require `input.frame.sizing.v2`.
 
 UiStartEndLayout uses the selected gap both between groups on the same row
 and between rows when they wrap. With `layout.start-end.v1`, each group

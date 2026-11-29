@@ -33,9 +33,8 @@ Tailwind spacing steps. Compact content uses two steps and spacious uses six.
 With the bundled `--spacing` value of `0.25rem`, the content insets are
 `0.5rem`, `1rem` and `1.5rem` for compact, ordinary and spacious.
 
-`inset="compact"` requires `content.inset.compact.v1` and
-`inset="spacious"` requires `content.inset.spacious.v1`. The inset applies to
-all sides in static and scrolling content. Keep custom values in ascending order from
+`content.inset.v2` covers `none`, `compact`, `default`, and `spacious`.
+Insets apply to all sides in static and scrolling content. Keep custom values in ascending order from
 compact through ordinary to spacious. Allow room for visible control focus.
 
 ## Content wrapping in narrow regions
@@ -205,7 +204,7 @@ UiInputFrame composes sub-inputs and supporting content into one input-styled co
 
 ## Shared input frames
 
-Framed text editors support `maxWidthCharacters` as an approximate character-cell display cap (`input.frame.sizing.v1`), applied to the real editor allocation while the inner input fills it. It never supplies maxlength or changes parsing. UiInputFrameSpacer receives remaining logical inline space through an automatic start margin after editor growth; it is decorative and has no tab stop. The price example uses eleven cells for ten digits plus a decimal separator and places the spacer after USD. Narrow-width/RTL geometry remains subject to browser verification.
+Framed text editors support `maxWidthCharacters` as an approximate character-cell display cap (`input.frame.sizing.v2`), applied to the real editor allocation while the inner input fills it. It never supplies maxlength or changes parsing. UiInputFrameSpacer receives remaining logical inline space through an automatic start margin after editor growth; it is decorative and has no tab stop. The price example uses eleven cells for ten digits plus a decimal separator and places the spacer after USD. Narrow-width/RTL geometry remains subject to browser verification.
 
 UInput forwards arbitrary data attributes to its native input. Framed editor allocation therefore uses an adapter class on UInput’s root and omits the standalone full-width root class; the inner input fills that allocation. This prevents each editor from occupying a separate row.
 
@@ -241,14 +240,14 @@ The text view carries its private width variable through a display:contents cont
 
 ## Compound-control baseline alignment
 
-The backend declares `layout.baseline.v1` for horizontal UiLayout/UiFlowLayout rows, with and without wrapping. The existing native CSS Grid/Flexbox allocation consumes `align="baseline"`; keyed allocation and stacking wrappers stay in place. Each wrapped row aligns independently. Vertical baseline alignment and UiRegionLayout baseline requests fail in core.
+`layout.align.v2` includes baseline alignment for horizontal UiLayout and UiFlowLayout rows, with and without wrapping. The existing native CSS Grid/Flexbox allocation consumes `align="baseline"`; keyed allocation and stacking wrappers stay in place. Each wrapped row aligns independently. Vertical baseline alignment and UiRegionLayout baseline requests fail in core.
 
 Input-frame editor participants supply the first editable baseline, ahead of leading icons and trailing actions. Native minimum-height surplus is centered around the content line. Button hosts use baseline vertical alignment; visible captions participate in baseline export while decorations retain their centered treatment. Field/form wrappers propagate the reference naturally; above labels expose their first line, while hidden/floating labels expose editable content. These adaptations preserve native typography, padding and control ownership. Arbitrary opaque content retains native baseline/fallback behavior; no DOM search or measured offset selects its business target.
 
 The Shared input frame keyword row and Collections OrderSearch row exercise this behavior. Source/DOM checks do not establish painted text alignment; browser acceptance must compare actual text baselines at supported sizes, RTL, wrapping, feedback and loading states.
 
 
-Framed UiTextInput also supports `minWidthCharacters` (`input.frame.min-width.v1`). The real editor allocation consumes a minimum in font-relative `ch` units; the inner native input continues to fill it. This minimum takes precedence over shrinking/percentage maxima in an insufficient host and is never a minlength constraint. Omission preserves the existing compact minimum and maximum-width behavior. OrderSearch and the Shared input frame keyword example request 20 cells; this is a business-composition choice, not a backend-wide search width.
+Framed UiTextInput also supports `minWidthCharacters` (`input.frame.sizing.v2`). The real editor allocation consumes a minimum in font-relative `ch` units; the inner native input continues to fill it. This minimum takes precedence over shrinking/percentage maxima in an insufficient host and is never a minlength constraint. Omission preserves the existing compact minimum and maximum-width behavior. OrderSearch and the Shared input frame keyword example request 20 cells; this is a business-composition choice, not a backend-wide search width.
 
 ## Neutral buttons
 
