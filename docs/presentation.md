@@ -26,6 +26,18 @@ Application `ui.drawer.slots.header`, `body` and `footer` overrides remain suppo
 
 This reference describes presentation policies, toolkit mappings and integration limits. Application consumers can start with setup; backend maintainers should also review the native coordination and upgrade-sensitive details here.
 
+## Content insets
+
+Ordinary `UiContent` and the horizontal `UiNavbar` inline inset use four
+Tailwind spacing steps. Compact content uses two steps and spacious uses six.
+With the bundled `--spacing` value of `0.25rem`, the content insets are
+`0.5rem`, `1rem` and `1.5rem` for compact, ordinary and spacious.
+
+`inset="compact"` requires `content.inset.compact.v1` and
+`inset="spacious"` requires `content.inset.spacious.v1`. The inset applies to
+all sides in static and scrolling content. Keep custom values in ascending order from
+compact through ordinary to spacious. Allow room for visible control focus.
+
 ## Content wrapping in narrow regions
 
 UiContent allows an otherwise unbreakable word to wrap when it exceeds the available line width (`overflow-wrap: break-word`). This includes bare text and inline spans, independently of an enclosing card or paragraph. Ordinary word boundaries remain preferred; explicit descendant whitespace/wrapping rules retain ownership. The adapter supplies this default without author-side CSS, and without changing content insets or resize shares. Bootstrap's native card already provides equivalent inherited wrapping; UiContent also supplies it outside cards.
@@ -89,7 +101,7 @@ UFormField supplies label/feedback presentation. Its input context is isolated a
 
 Reka menu and select direction is synchronized with inherited document/local CSS direction. The adapter observes changes to ancestor `dir`, `class` and `style`. This maps native keyboard/placement behavior without assigning document ownership to UiApp. Direction inheritance is distinct from message selection. Application setup also synchronizes core resources and the native UApp locale through the integration descriptor.
 
-Layout primitives implement allocation rather than a centered UContainer or fixed-height/sticky UHeader. Their spacing uses the toolkit's spacing scale. The wrapping navbar retains UHeader's background/border convention but does not hide its contents on small screens; content and form spacing use the theme's six-unit spacing default. These are backend composition defaults, not business CSS requirements.
+Layout primitives implement allocation with the toolkit's spacing scale. The wrapping navbar retains UHeader's background and border convention and keeps its contents visible on small screens. The vertical navbar's inline inset and the form's peer gap use six spacing steps. See [content insets](#content-insets) for the spacing shared by the horizontal navbar and UiContent.
 
 The build hook disables automatic color-mode management. Application assembly uses core's color-mode controller; this backend does not independently consult storage or change mode through VueUse. Tailwind preflight and Nuxt's global stylesheet remain explicit imports and affect ordinary HTML defaults. UiContent owns insets; the backend’s document baseline restores the native content set after Preflight.
 

@@ -35,6 +35,8 @@
     "app.root.v1",
     "navbar.v1",
     "content.inset.v1",
+    "content.inset.compact.v1",
+    "content.inset.spacious.v1",
     "content.scroll.v1",
     "hosting.viewport.v1",
     "layout.region-scroll.v1",

@@ -89,8 +89,14 @@
   display: flow-root;
   width: 100%;
   min-width: 0;
-  padding: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 4);
   min-height: 0;
+}
+.nuxt-content[data-inset='compact'] {
+  padding: calc(var(--spacing) * 2);
+}
+.nuxt-content[data-inset='spacious'] {
+  padding: calc(var(--spacing) * 6);
 }
 .nuxt-content[data-inset='none'] {
   padding: 0;
@@ -101,7 +107,7 @@
   flex-wrap: wrap;
   align-items: center;
   width: 100%;
-  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 4);
   gap: calc(var(--spacing) * 4);
   background: var(--ui-bg);
   border-block-end: 1px solid var(--ui-border);
@@ -2225,6 +2231,7 @@ body,
 
 /* Side-region navbars stack by orientation, independently of available width. */
 .nuxt-navbar[data-navbar-orientation='vertical'] {
+  padding-inline: calc(var(--spacing) * 6);
   flex-direction: column;
   flex-wrap: nowrap;
   align-items: stretch;
