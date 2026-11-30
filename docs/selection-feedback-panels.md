@@ -10,6 +10,8 @@ The popup keeps its choices inside the owning modal's interaction scope. Selecte
 
 UiNotice and UiBadge use UAlert and UBadge. Severity never forces announcement: core supplies explicit off/polite/assertive policy. Badges are passive textual labels, not action chips or live counters.
 
+`UiIndicator` supplies `indicator.v1` with inline and attached dots and counts. The adapter uses the native UChip visual, including its theme colors and ring. It enables native inset to remove UChip's corner translation. The adapter places the resulting chip inline or on the requested logical corner and supplies passive accessible descriptions.
+
 UiKeyValueList/Item render dl/dt/dd with a two-column desktop arrangement and stacked labels/values below 40rem. Rich values remain opaque; business code supplies Intl formatting, empty/redacted wording and access policy. Exact spacing, typography and native theme colors are adapter presentation. Ordinary content needs no consumer stylesheet. Application-owned configuration and styles from the existing customization guide also cover these surfaces; there are no new business presentation knobs.
 
 ## Tabs and collapsibles

@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test'
 import {
   browserFieldFeedbackParts,
   type UiTestAdapter,
@@ -8,7 +9,16 @@ import {
   entryIconColumn,
 } from './presentation-parts.mjs'
 
+// Compose the optional mapping with older versions of the Testing adapter type.
+const indicatorParts = {
+  indicator(indicator: Locator) {
+    const marker = indicator.locator(':scope > .indicator-mark')
+    return { marker, surface: marker.locator('[data-slot="base"]') }
+  },
+}
+
 export const presentationParts = {
+  ...indicatorParts,
   fieldFeedback: (editor) =>
     browserFieldFeedbackParts(editor, fieldSelectors.invalid),
   tableBody(table) {
