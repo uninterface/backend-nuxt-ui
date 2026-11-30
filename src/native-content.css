@@ -163,9 +163,15 @@
   /* A sole native prose block allocated as one peer uses the layout's gap.
    Nested prose and explicit content insets keep their own spacing. */
   .nuxt-layout-item:where(:not([data-layout-region]))
-    > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, pre, hr):where(
-      :only-child
-    ):where(:not([class])) {
+    > :where(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      :is(p, ul, ol, pre, hr):not([class])
+    ):where(:only-child) {
     margin-block: 0;
   }
 }

@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 @import './native-content.css';
+@import './text-presentation.css';
 
 @source './';
 

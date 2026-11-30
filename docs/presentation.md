@@ -26,6 +26,14 @@ Application `ui.drawer.slots.header`, `body` and `footer` overrides remain suppo
 
 This reference describes presentation policies, toolkit mappings and integration limits. Application consumers can start with setup; backend maintainers should also review the native coordination and upgrade-sensitive details here.
 
+## Native text presentation
+
+This backend supplies `text.presentation.v1` for the core `uiTextStyle`
+binding. At a 16px root font size, steps -2 through 2 resolve to 12, 14, 16, 18 and 20px.
+The mapping uses Tailwind theme size tokens from `--text-xs` through `--text-xl`. Line heights are 1.5 through step 0 and
+1.4 for steps 1 and 2. Weight steps resolve to 400, 600 and 700.
+Muted text uses `--ui-text-toned`.
+
 ## Content insets
 
 Ordinary `UiContent` and the horizontal `UiNavbar` inline inset use four

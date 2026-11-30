@@ -78,6 +78,7 @@
     "tabs.v1",
     "collapsible.v1",
     "native.content.v1",
+    "text.presentation.v1",
     "input.switch.v1",
     "input.text.password-reveal.v1",
     "link.v1",
