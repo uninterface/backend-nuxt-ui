@@ -13,6 +13,8 @@ Import the components and `uiControlSize` from `@uninterface/uninterface`, and c
 
 ## Control size
 
+UiBadge maps all five steps to UBadge xs/sm/md/lg/xl. An unanswered badge query leaves UBadge’s native configuration in effect.
+
 | Controls | Native levels and mapping |
 |---|---|
 | UiTextInput, UiSelect, UiCheckbox | -2 / -1 / 0 / 1 / 2 → xs / sm / md / lg / xl |

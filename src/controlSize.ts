@@ -29,6 +29,7 @@ const names = {
   UiRadioGroup: 'radioGroup',
   UiSegmentedSelect: 'radioGroup',
   UiButton: 'button',
+  UiBadge: 'badge',
   UiUploadRegion: 'fileUpload',
 } as const
 export function useControlSize(component: keyof typeof names) {
@@ -49,13 +50,15 @@ export function useControlSize(component: keyof typeof names) {
       strategySizeKey,
       computed(() => result.value.status === 'answered' || strategySized.value),
     )
-  return computed(() =>
-    result.value.status === 'answered'
-      ? ({ '-2': 'xs', '-1': 'sm', '0': 'md', '1': 'lg', '2': 'xl' } as const)[
-          result.value.value
-        ]
-      : strategySized.value
-        ? (defaults.size ?? 'md')
-        : (defaults.size ?? nativeSize.value),
-  )
+  return computed(() => {
+    if (result.value.status === 'answered')
+      return (
+        { '-2': 'xs', '-1': 'sm', '0': 'md', '1': 'lg', '2': 'xl' } as const
+      )[result.value.value]
+    // UBadge owns its default and does not inherit the adapter's editor size.
+    if (component === 'UiBadge') return undefined
+    return strategySized.value
+      ? (defaults.size ?? 'md')
+      : (defaults.size ?? nativeSize.value)
+  })
 }
