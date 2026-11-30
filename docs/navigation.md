@@ -10,6 +10,12 @@ content up to that width.
 Use `width="full"` or `width="content"` to select the root width explicitly
 (`navigation.menu.width.v1`). Floating submenus size independently.
 
+The `end` slot adds passive content to labelled vertical-tree leaf rows
+(`navigation.menu.end.v1`). It follows the row's logical inline end and
+contributes to the target's accessible description. An authored entry
+description is visually hidden in the single-line tree row and remains
+available with or without end content. Empty end content takes no space.
+
 Icon-popup uses labelled flyouts and accessible root names; missing root destination icons receive neutral menu-item artwork without changing modes. Navigation labels are required. Responsive selection is application-owned; UiNavbar does not automatically collapse.
 
 The existing application-owned theme/configuration and stylesheet ordering continue to apply; there are no new business-side spacing, caret or native-widget props. See this backend's customization guide for toolkit settings actually consumed by the adapter.

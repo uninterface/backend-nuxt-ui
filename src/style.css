@@ -3051,3 +3051,13 @@ body,
     transform: none;
   }
 }
+
+/* A leaf's supplemental content stays inside its navigation target. */
+.nuxt-ui-navigation-surface .ui-nav-entry-end {
+  flex: none;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.nuxt-ui-navigation-surface .ui-nav-entry-end:empty {
+  display: none;
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, ref } from 'vue'
+  import { computed, ref, useId } from 'vue'
   import {
     AccordionRoot,
     AccordionItem,
@@ -14,6 +14,8 @@
   import theme from '#build/ui/navigation-menu'
   import { useAppConfig } from '#imports'
   import {
+    UiNavEntryEnd,
+    useUiNavEntryEnd,
     useUiOverlayTarget,
     useUiMenuIconColumn,
     type UiEntryViewNode,
@@ -46,6 +48,9 @@
   const target = useUiOverlayTarget()
   const config = useAppConfig()
   const tree = computed(() => props.presentation === 'vertical-tree')
+  const id = useId()
+  const entryEnd = useUiNavEntryEnd()
+  const renderEnd = computed(() => (tree.value ? entryEnd() : undefined))
   const rail = computed(
     () => props.presentation === 'icon-popup' && props.parentKey === undefined,
   )
@@ -115,7 +120,7 @@
       @update:model-value="expand"
     >
       <template
-        v-for="node in entries"
+        v-for="(node, index) in entries"
         :key="node.entry.key"
       >
         <hr v-if="node.entry.kind === 'separator'" />
@@ -327,6 +332,16 @@
           "
           :data-entry-key="node.entry.key"
           :aria-label="node.entry.label"
+          :aria-describedby="
+            [
+              tree && node.entry.description
+                ? `${id}-description-${index}`
+                : '',
+              renderEnd ? `${id}-end-${index}` : '',
+            ]
+              .filter(Boolean)
+              .join(' ') || undefined
+          "
           @click="activate(node, $event as MouseEvent)"
         >
           <NavigationCopy
@@ -348,6 +363,20 @@
               />
             </template>
           </NavigationCopy>
+          <!-- Keep the themed single-line row and expose its supplemental text. -->
+          <span
+            v-if="tree && node.entry.description"
+            :id="`${id}-description-${index}`"
+            class="sr-only"
+          >
+            {{ node.entry.description }}
+          </span>
+          <UiNavEntryEnd
+            v-if="renderEnd"
+            :id="`${id}-end-${index}`"
+            :entry="node.entry"
+            :render-end="renderEnd"
+          />
         </component>
       </template>
     </component>
