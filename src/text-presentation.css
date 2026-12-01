@@ -36,3 +36,13 @@
     color: CanvasText;
   }
 }
+/* The legacy clamp only applies to a vertically oriented -webkit-box.
+ * https://drafts.csswg.org/css-overflow-4/#legacy-compatibility
+ */
+[data-ui-text-clamp] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--uninterface-text-max-lines);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
