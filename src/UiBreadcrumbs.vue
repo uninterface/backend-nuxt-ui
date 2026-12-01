@@ -18,6 +18,7 @@
   const { dir } = useLocale()
   // Use the native theme and link primitive while forwarding all target attributes
   // and capture listeners (UBreadcrumb's item prop picker drops some of them).
+  // ULinkBase treats an empty href as absent. Pass it through as a native attribute.
   const ui = computed(() =>
     (
       tv({ extend: theme, ...appConfig.ui?.breadcrumb }) as unknown as (
@@ -47,8 +48,12 @@
           :class="ui.item()"
         >
           <ULinkBase
-            v-bind="item.attributes"
-            :as="item.actionable ? 'button' : 'span'"
+            v-bind="
+              item.href === ''
+                ? { ...item.attributes, '^href': '' }
+                : item.attributes
+            "
+            :as="item.href === '' ? 'a' : item.actionable ? 'button' : 'span'"
             :href="item.href"
             :type="
               item.actionable && item.href === undefined ? 'button' : undefined

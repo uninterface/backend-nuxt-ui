@@ -1,6 +1,5 @@
 <script setup lang="ts">
   import { useUiZView } from '@uninterface/uninterface/backend'
-  useUiZView()
 
   defineOptions({ inheritAttrs: false })
   import { useUiLoadingSurface } from '@uninterface/uninterface/backend'
@@ -17,6 +16,7 @@
   import Status from './CollectionStatus.vue'
   const props = defineProps<UiListViewProps>()
   const { root, target, sentinel, rowRef, failure } = useUiCollectionView(props)
+  useUiZView({ descendantHost: () => root.value })
   const grid = computed(() =>
     props.columns
       ? `repeat(${props.columns}, minmax(0, 1fr))`

@@ -326,6 +326,29 @@
 .nuxt-card[data-card-surface='tinted'] {
   background: var(--nuxt-card-tint);
 }
+.nuxt-card[data-ui-card-link-hovered] {
+  border-color: color-mix(in srgb, var(--ui-primary) 65%, currentColor);
+}
+.nuxt-card[data-ui-card-current] {
+  border-color: var(--ui-primary);
+  background-color: color-mix(
+    in srgb,
+    var(--ui-primary) 10%,
+    var(--nuxt-card-base)
+  );
+}
+.nuxt-card[data-ui-card-link-pressed] {
+  border-color: var(--ui-primary);
+  background-color: color-mix(
+    in srgb,
+    var(--ui-primary) 17%,
+    var(--nuxt-card-base)
+  );
+}
+.nuxt-card[data-ui-card-link-focus-visible] {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: -3px;
+}
 .nuxt-card[data-card-border='dashed'] {
   --nuxt-card-separator-style: dashed;
   border-style: dashed;
@@ -337,6 +360,24 @@
 .nuxt-card[data-card-border='double'] {
   border-style: double;
   border-width: 3px;
+}
+.nuxt-card[data-ui-card-link-disabled] {
+  border-style: dashed;
+  border-color: var(--ui-text-muted);
+}
+.nuxt-card[data-card-border='dashed'][data-ui-card-link-disabled] {
+  border-style: dotted;
+}
+@media (forced-colors: active) {
+  .nuxt-card[data-ui-card-current],
+  .nuxt-card[data-ui-card-link-pressed],
+  .nuxt-card[data-ui-card-link-focus-visible] {
+    border-color: Highlight;
+    outline-color: Highlight;
+  }
+  .nuxt-card[data-ui-card-link-disabled] {
+    border-color: GrayText;
+  }
 }
 .nuxt-card > .nuxt-card-header,
 .nuxt-card > .nuxt-card-body,

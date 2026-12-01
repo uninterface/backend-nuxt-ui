@@ -158,6 +158,18 @@ All six variants support every declared color. The explicit variant prop takes p
 
 ## Cards and hierarchy
 
+Unstyled links use ULink's raw presentation. Linked cards use the primary token for the border, current and pressed tints, and inset focus outline.
+Disabled destinations use ULink's anchor target so the named link can
+retain its role when Core removes the href.
+For `href=""`, the adapter selects ULink's anchor target and passes the empty
+URL as a native attribute. ULink continues to handle `target`, `rel` and
+styling while the browser resolves the empty URL.
+
+Disabled linked cards use the Nuxt UI muted text token for a
+dashed outer boundary. An originally dashed boundary becomes dotted.
+Forced colors uses the system disabled color. The keyboard focus outline
+stays visible independently of the disabled boundary.
+
 Cards support an absent header without reserving a blank header band or separator. The optional `top-end` slot anchors concise actions to the card frame using logical edges, independently of preview/media content. Its inset follows half the current card padding, including density changes; the enclosing frame stays positioned and focus remains unclipped. Collection cards use this slot for `card-action-placement="top-end"` and omit headers without selection or meaningful header fields.
 
 UiCard supports five structural requests: -2/-1 higher, 0 ordinary, 1/2 subordinate. Its default map shares the two higher treatments; all other defaults differ. Every level retains a full outline and readable body content. Ordinary/higher levels use solid outlines; both subordinate levels use dashed outlines, independently of color. Higher cards use roomy insets, a band header, large title and raised surface; zero uses normal insets with a band, large title and raised surface; one uses compact insets and a band header; two retains the band and adds a tinted surface and smaller title. Headerless cards retain surface, boundary, density and elevation cues.

@@ -3,23 +3,60 @@
   useUiZView()
 
   import type { UiLinkViewProps } from '@uninterface/uninterface/backend'
-  defineProps<UiLinkViewProps>()
   import ULink from '@nuxt/ui/components/Link.vue'
+
+  const props = defineProps<UiLinkViewProps>()
+  // ULink reserves type for buttons and treats an empty href as absent.
+  // Vue's ^ prefix passes these values to the anchor as native attributes.
+  const destinationAttrs = (type: unknown) => ({
+    ...(props.href === undefined || type === undefined
+      ? {}
+      : { '^type': type }),
+    ...(props.href === '' ? { '^href': '' } : {}),
+  })
 </script>
 <template>
   <ULink
+    v-bind="destinationAttrs($attrs.type)"
     :href="href"
     :aria-current="current ? 'page' : undefined"
     :aria-disabled="disabled || undefined"
     :tabindex="disabled ? 0 : undefined"
     :disabled="disabled"
-    :class="
-      color
-        ? `text-${color === 'danger' ? 'error' : color === 'info' ? 'info' : color}`
+    :raw="unstyled"
+    :as="
+      unstyled || href === '' || (disabled && $attrs.role === 'link')
+        ? 'a'
         : undefined
+    "
+    :class="
+      unstyled
+        ? 'unstyled-link'
+        : color
+          ? `text-${color === 'danger' ? 'error' : color === 'info' ? 'info' : color}`
+          : undefined
     "
   >
     <slot name="icon" />
     <slot />
   </ULink>
 </template>
+
+<style scoped>
+  .unstyled-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .unstyled-link:hover,
+  .unstyled-link:active {
+    color: inherit;
+    text-decoration: none;
+  }
+  .unstyled-link:focus-visible:has([data-ui-card-link-focus-visible]) {
+    outline: none;
+  }
+  .unstyled-link[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+</style>
