@@ -1,5 +1,10 @@
 # Selection, feedback and panels
 
+This backend provides `layout.inline.v1` for peer layouts. Inline linear,
+flow, and start/end views use phrasing-compatible allocation and root
+wrappers with the same spacing policy as the ordinary layouts. Core uses
+that spacing policy for the inline grid.
+
 ## Multiple selection
 
 UiMultiSelect uses USelect multiple, joined to a compact native UButton clear icon through UFieldGroup. USelect has no built-in clear prop; the sibling button avoids nesting a button inside its trigger. It edits the complete field-owned string array; codecs translate business values. Clearing preserves loaded disabled selections and is available only when editable memberships exist in a ready source. Missing selected choices remain visible and removable after a ready response. Pending/error sources retain current values and block candidate edits. This is separate from UiSelect's single-value surface.

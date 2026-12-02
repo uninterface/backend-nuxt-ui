@@ -19,6 +19,7 @@
     "input.select.single.v1",
     "actions.v1",
     "layout.linear.v1",
+    "layout.inline.v1",
     "layout.division.v1",
     "layout.reactive.v1",
     "layout.wrap.v1",
