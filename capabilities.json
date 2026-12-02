@@ -71,6 +71,7 @@
     "focus.presentation.v1",
     "layout.framing.v1",
     "layout.resize.v1",
+    "layout.resize.v2",
     "stacking.dynamic.v1",
     "modal.v1",
     "modal.width.v1",
