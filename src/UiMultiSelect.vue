@@ -20,10 +20,14 @@
   const appConfig = useAppConfig()
   import { useFieldPresentation } from './fieldPresentation'
   useFieldPresentation()
-  import type { UiMultiSelectViewProps } from '@uninterface/uninterface/backend'
+  import type {
+    UiMultiSelectViewProps,
+    UiMultiSelectViewSlots,
+  } from '@uninterface/uninterface/backend'
 
   defineOptions({ inheritAttrs: false })
   const props = defineProps<UiMultiSelectViewProps>()
+  defineSlots<UiMultiSelectViewSlots>()
   const invalidPresentation = useUiFieldFailure(() => props.binding)
   const emit = defineEmits<{
     update: [value: string[]]
@@ -56,14 +60,15 @@
   // Reka reserves an empty string for clearing. Encode all business keys so
   // an empty key and a status candidate remain outside that widget namespace.
   const encode = (value: string) => `value:${value}`
+  const selected = computed(() =>
+    props.value.map((value) => ({
+      value,
+      label:
+        props.options.find((option) => option.value === value)?.label ?? value,
+    })),
+  )
   const label = computed(() =>
-    props.value
-      .map(
-        (value) =>
-          props.options.find((option) => option.value === value)?.label ??
-          value,
-      )
-      .join(', '),
+    selected.value.map((option) => option.label).join(', '),
   )
   const items = computed(() => {
     if (!props.available)
@@ -159,6 +164,9 @@
         :color="invalidPresentation ? 'error' : undefined"
         :highlight="invalidPresentation"
         :size="controlSize"
+        :ui="
+          $slots.option && available ? { itemWrapper: 'flex-none' } : undefined
+        "
         multiple
         :model-value="value.map(encode)"
         :placeholder="placeholder"
@@ -174,6 +182,9 @@
           [
             description,
             status.message ? `${binding.id}-source-status` : undefined,
+            $slots.value && value.length
+              ? `${binding.id}-selected-label`
+              : undefined,
           ]
             .filter(Boolean)
             .join(' ') || undefined
@@ -187,8 +198,30 @@
         @blur="checkBlur"
         @focusout="checkBlur"
       >
+        <!-- Keep the label in Reka's SelectItemText for naming and type-ahead.
+             Its wrapper gives up flex space when the visible slot is present. -->
+        <template
+          v-if="$slots.option"
+          #item-leading="{ item }"
+        >
+          <span
+            v-if="item.value?.startsWith('value:')"
+            class="min-w-0 flex-1 truncate"
+            aria-hidden="true"
+          >
+            <slot
+              name="option"
+              :value="item.value.slice(6)"
+              :label="item.label"
+              :disabled="item.disabled"
+            />
+          </span>
+        </template>
         <template #item-label="{ item }">
           <span
+            :class="{
+              'sr-only': $slots.option && item.value?.startsWith('value:'),
+            }"
             :data-uninterface-key="
               item.value?.startsWith('value:') ? item.value.slice(6) : undefined
             "
@@ -200,7 +233,22 @@
           v-if="value.length"
           #default
         >
-          {{ label }}
+          <span
+            v-if="$slots.value"
+            aria-hidden="true"
+          >
+            <template
+              v-for="(option, index) in selected"
+              :key="option.value"
+            >
+              <template v-if="index">,</template>
+              <slot
+                name="value"
+                v-bind="option"
+              />
+            </template>
+          </span>
+          <template v-else>{{ label }}</template>
         </template>
       </USelect>
       <UButton
@@ -215,6 +263,13 @@
       />
     </UFieldGroup>
   </ConfigProvider>
+  <span
+    v-if="$slots.value && value.length"
+    :id="`${binding.id}-selected-label`"
+    class="sr-only"
+  >
+    {{ label }}
+  </span>
   <span
     :id="`${binding.id}-source-status`"
     :data-uninterface-source-state="status.state"

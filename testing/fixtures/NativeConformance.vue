@@ -5,6 +5,7 @@
     UiDrawer,
     UiField,
     UiMenu,
+    UiMultiSelect,
     UiNavMenu,
     UiNavbar,
     UiSegmentedSelect,
@@ -24,6 +25,21 @@
     { key: 'three', label: 'Third' },
   ])
   onScopeDispose(entries.dispose)
+  const membership = createUiFieldControl<string[]>(['weekend'])
+  const shifts = createUiEntryControl([
+    {
+      key: 'weekend',
+      label: 'Weekend coverage',
+      payload: 'Weekend and public holiday cover',
+    },
+    {
+      key: 'extended',
+      label: 'Extended coverage',
+      payload:
+        'Second point of contact for weekend and public holiday escalations',
+    },
+  ])
+  onScopeDispose(shifts.dispose)
   const lastCommand = ref('')
   const commands = createUiEntryControl(
     [
@@ -98,6 +114,18 @@
         </template>
       </UiNavbar>
     </UiStrategy>
+    <UiField
+      v-else-if="scenario === 'rich-multi-select'"
+      :field="membership"
+      label="Shift coverage"
+      style="width: min(100%, 22rem)"
+    >
+      <UiMultiSelect :control="shifts">
+        <template #option="{ key, payload }">
+          <span :data-testid="key">{{ payload }}</span>
+        </template>
+      </UiMultiSelect>
+    </UiField>
     <template v-else-if="scenario === 'commands'">
       <UiMenu
         :control="commands"

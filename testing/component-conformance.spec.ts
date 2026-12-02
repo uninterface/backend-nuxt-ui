@@ -14,6 +14,29 @@ const openFixture = createBrowserFixture(
 )
 const uiTest = (page: Page) => createUiTest(page, uiTestAdapter)
 
+test('Nuxt UI rich multi-select options use the space available beside the checkmark', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 720 })
+  await openFixture(page, { scenario: 'rich-multi-select' })
+  const picker = uiTest(page).multiSelect({ name: 'Shift coverage' })
+  await picker.open()
+  const weekend = page.getByRole('option', { name: 'Weekend coverage' })
+  const extended = page.getByRole('option', { name: 'Extended coverage' })
+  await expect(weekend).toHaveAttribute('aria-selected', 'true')
+
+  const overflow = (key: string) =>
+    page.getByTestId(key).evaluate((content) => {
+      const slot = content.parentElement!
+      return slot.scrollWidth - slot.clientWidth
+    })
+  await expect.poll(() => overflow('weekend')).toBe(0)
+  await expect.poll(() => overflow('extended')).toBeGreaterThan(0)
+
+  await page.keyboard.press('e')
+  await expect(extended).toBeFocused()
+})
+
 test('Nuxt UI paints inset focus on each native radio item', async ({
   page,
 }) => {

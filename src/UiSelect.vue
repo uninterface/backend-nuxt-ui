@@ -16,10 +16,14 @@
   import { selectEscape } from './selectEscape'
   import { useFieldPresentation } from './fieldPresentation'
   useFieldPresentation()
-  import type { UiSelectViewProps } from '@uninterface/uninterface/backend'
+  import type {
+    UiSelectViewProps,
+    UiSelectViewSlots,
+  } from '@uninterface/uninterface/backend'
 
   defineOptions({ inheritAttrs: false })
   const props = defineProps<UiSelectViewProps>()
+  defineSlots<UiSelectViewSlots>()
   const invalidPresentation = useUiFieldFailure(() => props.binding)
   const emit = defineEmits<{
     update: [value: string]
@@ -148,6 +152,9 @@
       :color="invalidPresentation ? 'error' : undefined"
       :highlight="invalidPresentation"
       :size="controlSize"
+      :ui="
+        $slots.option && available ? { itemWrapper: 'flex-none' } : undefined
+      "
       :model-value="
         placeholder !== false && placeholder !== undefined ? '' : encode(value)
       "
@@ -164,6 +171,7 @@
         [
           description,
           status.message ? `${binding.id}-source-status` : undefined,
+          $slots.value ? `${binding.id}-selected-label` : undefined,
         ]
           .filter(Boolean)
           .join(' ') || undefined
@@ -177,8 +185,29 @@
       @blur="checkBlur"
       @focusout="checkBlur"
     >
+      <!-- Keep Reka's SelectItemText reserved for the option name and type-ahead. -->
+      <template
+        v-if="$slots.option"
+        #item-leading="{ item }"
+      >
+        <span
+          v-if="item.value?.startsWith('value:')"
+          class="min-w-0 flex-1 truncate"
+          aria-hidden="true"
+        >
+          <slot
+            name="option"
+            :value="item.value.slice(6)"
+            :label="item.label"
+            :disabled="item.disabled"
+          />
+        </span>
+      </template>
       <template #item-label="{ item }">
         <span
+          :class="{
+            'sr-only': $slots.option && item.value?.startsWith('value:'),
+          }"
           :data-uninterface-key="
             item.value?.startsWith('value:') ? item.value.slice(6) : undefined
           "
@@ -190,10 +219,23 @@
         v-if="placeholder === false || placeholder === undefined"
         #default
       >
-        {{ label }}
+        <span
+          v-if="$slots.value"
+          aria-hidden="true"
+        >
+          <slot name="value" />
+        </span>
+        <template v-else>{{ label }}</template>
       </template>
     </USelect>
   </ConfigProvider>
+  <span
+    v-if="$slots.value"
+    :id="`${binding.id}-selected-label`"
+    class="sr-only"
+  >
+    {{ label }}
+  </span>
   <span
     :id="`${binding.id}-source-status`"
     :data-uninterface-source-state="status.state"

@@ -1,11 +1,19 @@
 # Selection, feedback and panels
 
+## Single-select display slots
+
 This backend provides `layout.inline.v1` for peer layouts. Inline linear,
 flow, and start/end views use phrasing-compatible allocation and root
 wrappers with the same spacing policy as the ordinary layouts. Core uses
 that spacing policy for the inline grid.
 
+
+`UiSelect` maps selected content to the `USelect` default slot. It renders custom option content beside the Reka `SelectItemText` node, which keeps the label used for naming and type-ahead. The native option and selection indicator remain in place.
+The backend declares `input.select.single.v2` and both rich presentation capabilities.
+
 ## Multiple selection
+
+`UiMultiSelect` supports `input.select.multiple.v2` and both rich rendering capabilities. Rich option content uses the space beside the native selection indicator. Reka's visually hidden entry label supplies the accessible name and type-ahead text. The value slot renders each selected item in the trigger summary.
 
 UiMultiSelect uses USelect multiple, joined to a compact native UButton clear icon through UFieldGroup. USelect has no built-in clear prop; the sibling button avoids nesting a button inside its trigger. It edits the complete field-owned string array; codecs translate business values. Clearing preserves loaded disabled selections and is available only when editable memberships exist in a ready source. Missing selected choices remain visible and removable after a ready response. Pending/error sources retain current values and block candidate edits. This is separate from UiSelect's single-value surface.
 
