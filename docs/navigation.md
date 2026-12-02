@@ -33,6 +33,16 @@ Horizontal flyouts share Reka NavigationMenu’s native hover timer across telep
 
 Vertical roots and all persistent tree levels retain a leading icon column, including empty decorative slots. This keeps hierarchy independent of icon presence and supports consistent icon coordinates across vertical modes. Independent floating surfaces retain per-level icon-presence decisions. Rail labels appear on hover/focus; grouped headings retain hidden accessible text without widening the rail. Fallback artwork is a view projection, never a source mutation.
 
+An unsized `UiIcon` fills the native `navigationMenu.linkLeadingIcon` slot
+in horizontal, labelled vertical and rail navigation. The default is
+`size-5` (20 × 20 CSS px at a 16 px root font size). Flyout entries use
+the native `dropdownMenu.itemLeadingIcon` slot for their menu size.
+Theme changes to either slot also size the artwork. An explicit
+`UiIcon size` in the icon slot retains its own size and centers within
+the slot. Rail rows use the native collapsed theme padding and center
+their icon slots in both directions. With the default theme, an
+intrinsically sized rail row is 32 × 32 CSS px at a 16 px root font size.
+
 Drawer-based navigation is not a UiNavMenu presentation. Support for a hamburger trigger, drawer container and vertical hierarchy composition is planned; its public API and coordination solution remain undetermined.
 
 Root navigation renders a logical themed separator unless an eligible UiNavbar or explicitly designated UiRegionLayout navigation region owns the adjoining boundary. The backend surface coordinates allocation transitions, focus and rail hints through useUiNavigationPresentation; it retains native row/icon geometry. Reduced motion suppresses transitions. DOM regressions cover ownership, fallbacks, expansion retention and hints. Compare geometry, focus and reduced-motion behavior in a browser.

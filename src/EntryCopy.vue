@@ -7,6 +7,7 @@
   defineProps<{
     node: UiEntryViewNode
     iconColumn?: boolean
+    navigation?: boolean
     direction?: 'ltr' | 'rtl'
     descriptionId?: string
   }>()
@@ -21,7 +22,7 @@
   <span
     v-if="iconColumn || ('icon' in node.entry && node.entry.icon)"
     class="nuxt-entry-icon"
-    :class="ui.itemLeadingIcon()"
+    :class="[ui.itemLeadingIcon(), { 'nuxt-navigation-icon': navigation }]"
     aria-hidden="true"
   >
     <slot

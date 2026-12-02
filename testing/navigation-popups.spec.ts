@@ -22,6 +22,16 @@ for (const mode of ['horizontal', 'vertical-popup', 'icon-popup']) {
     const preview = page.getByTestId('navigation-preview')
     const trigger = preview.locator('[data-entry-key="destinations"]')
     const content = page.getByTestId('navigation-content')
+    const rootIcon = trigger.locator('[data-icon="info"]')
+    await expect(rootIcon).toHaveCSS('width', '20px')
+    await expect(rootIcon).toHaveCSS('height', '20px')
+    if (mode === 'icon-popup') {
+      const leaf = preview.locator('[data-entry-key="overview"]')
+      for (const row of [trigger, leaf]) {
+        await expect(row).toHaveCSS('width', '32px')
+        await expect(row).toHaveCSS('height', '32px')
+      }
+    }
     const clickTrigger = async () => {
       if (
         mode === 'horizontal' &&
@@ -48,6 +58,9 @@ for (const mode of ['horizontal', 'vertical-popup', 'icon-popup']) {
     await clickTrigger()
     const asia = page.locator('[data-entry-key="asia"]:visible')
     const singapore = page.locator('[data-entry-key="singapore"]:visible')
+    const flyoutIcon = asia.locator('[data-icon="info"]')
+    await expect(flyoutIcon).toHaveCSS('width', '20px')
+    await expect(flyoutIcon).toHaveCSS('height', '20px')
     await asia.hover()
     await expect(singapore).toBeVisible()
     // Move across the real popup boundaries, including Reka's pointer-grace

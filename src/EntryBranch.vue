@@ -112,7 +112,10 @@
             <span
               v-if="node.entry.icon || iconColumn"
               class="nuxt-entry-icon"
-              :class="ui.itemLeadingIcon()"
+              :class="[
+                ui.itemLeadingIcon(),
+                { 'nuxt-navigation-icon': navigation },
+              ]"
               aria-hidden="true"
             >
               <slot
@@ -177,6 +180,7 @@
           >
             <EntryCopy
               :icon-column="iconColumn"
+              :navigation="navigation"
               :node="node"
               :description-id="`${id}-description-${index}`"
               :direction="direction"
@@ -274,6 +278,7 @@
         >
           <EntryCopy
             :icon-column="iconColumn"
+            :navigation="navigation"
             :node="node"
             :description-id="`${id}-description-${index}`"
             :direction="direction"
