@@ -139,7 +139,7 @@
         :data-raised="binding.framing?.regions[key]?.raised || undefined"
         :data-ui-flow-spacer="binding.spacers?.includes(key) || undefined"
         :aria-hidden="binding.spacers?.includes(key) || undefined"
-        :style="
+        :style="[
           binding.framing
             ? {
                 position: 'relative',
@@ -150,8 +150,14 @@
                 key,
                 spacing.gap ?? '0px',
                 spacersAtWrap.has(key),
-              ))
-        "
+              )),
+          /* alignSelf centers the allocation in its row. Making the icon
+             a flex item takes it out of inline baseline positioning.
+             https://www.w3.org/TR/css-flexbox-1/#flex-items */
+          binding.centeredItems?.includes(key)
+            ? { display: 'flex', alignItems: 'center', alignSelf: 'center' }
+            : undefined,
+        ]"
       >
         <slot :name="key" />
         <span

@@ -263,7 +263,17 @@ The text view carries its private width variable through a display:contents cont
 
 ## Compound-control baseline alignment
 
-`layout.align.v2` includes baseline alignment for horizontal UiLayout and UiFlowLayout rows, with and without wrapping. The existing native CSS Grid/Flexbox allocation consumes `align="baseline"`; keyed allocation and stacking wrappers stay in place. Each wrapped row aligns independently. Vertical baseline alignment and UiRegionLayout baseline requests fail in core.
+`layout.align.v2` covers explicit cross-axis alignment, including first text
+baselines. The view uses CSS Grid for unwrapped layouts and Flexbox for
+wrapped layouts. Each wrapped row aligns independently, with keyed
+allocation and stacking wrappers preserved. Core rejects vertical baseline
+requests and baseline requests on UiRegionLayout.
+
+In horizontal `center` and `baseline` rows, the view centers direct icons
+using the `centeredItems` binding. The keyed icon allocation uses flex
+layout to center the icon independently of inline baseline offsets. The
+icon retains its square size in narrow tracks.
+[Core layout binding](https://github.com/uninterface/uninterface/blob/main/docs/api/backend/layout.md#uilayoutviewbinding)
 
 Input-frame editor participants supply the first editable baseline, ahead of leading icons and trailing actions. Native minimum-height surplus is centered around the content line. Button hosts use baseline vertical alignment; visible captions participate in baseline export while decorations retain their centered treatment. Field/form wrappers propagate the reference naturally; above labels expose their first line, while hidden/floating labels expose editable content. These adaptations preserve native typography, padding and control ownership. Arbitrary opaque content retains native baseline/fallback behavior; no DOM search or measured offset selects its business target.
 
