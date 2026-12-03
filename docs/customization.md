@@ -234,9 +234,9 @@ The frame follows the input theme through the supported setup described above; p
 
 ## Upload-region native presentation
 
-UiUploadRegion consumes `ui.fileUpload` slots/variants from the same application configuration, plus native default icon, color and size. Its native area/avatar and label presentation are retained. For example, `ui.fileUpload.defaultVariants.size = 'lg'` changes the ordinary upload presentation, subject to explicit size strategies. Avatar artwork also follows `ui.icons.upload`. No additional business-component props or styles are needed.
+UiUploadRegion uses `ui.input` for its outer surface, with the same variant, color and state utilities as the shared input frame. It uses the `ui.fileUpload` wrapper, avatar and label slots for its chooser. For example, `ui.fileUpload.defaultVariants.size = 'lg'` changes the chooser presentation, subject to explicit size strategies. Avatar artwork also follows `ui.icons.upload`.
 
-The adapter fixes the area variant and backend-owned arrangement to support optional progress, preview and independent actions; native file-list slots, native auto-acquisition and layout/variant defaults do not replace that composition. Extent/scrolling remain adapter policy, while actual theme tokens and artwork remain native. DOM regression tests verify the native area/avatar path; browser visual acceptance remains separate.
+The adapter uses the generated area chooser treatment inside its own arrangement for optional progress, preview and independent actions. The outer surface follows the Input theme even when a dotted boundary is requested. The backend owns extent and fitting.
 
 
 ## Drawers and popovers

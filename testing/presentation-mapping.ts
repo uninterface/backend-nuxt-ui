@@ -49,13 +49,13 @@ export const presentationParts = {
   async uploadRegion(region) {
     const surface = region
     const chooser = region.locator('[data-upload-choose]')
+    const localFocus =
+      (await region.getAttribute('data-upload-recovery')) !== null ||
+      (await region.getAttribute('data-native-chooser-focus')) !== null
     return {
       surface,
       chooser,
-      chooserFocus:
-        (await region.getAttribute('data-upload-recovery')) !== null
-          ? { target: chooser, kind: 'outline' }
-          : { target: surface, kind: 'outline' },
+      chooserFocus: { target: localFocus ? chooser : surface, kind: 'outline' },
     }
   },
   temporalPicker: (picker) =>

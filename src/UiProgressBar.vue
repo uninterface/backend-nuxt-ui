@@ -25,7 +25,9 @@
         fraction === null ? undefined : `${(1 - fraction) * 100}%`,
     }"
   >
+    <!-- A measured indicator starts at its supplied transform. -->
     <UProgress
+      :key="value === null ? 'indeterminate' : 'determinate'"
       aria-hidden="true"
       orientation="horizontal"
       :model-value="value"

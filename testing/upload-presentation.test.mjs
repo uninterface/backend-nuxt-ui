@@ -13,8 +13,8 @@ test('upload region preserves native acquisition presentation and independent co
         const { root } = example
         assert.ok(root)
         assert.ok(
-          root.matches('.border.rounded-lg.bg-default'),
-          'native upload area theme',
+          root.matches('.ring.ring-inset.ring-accented.rounded-md.bg-default'),
+          'native input surface theme',
         )
         assert.ok(
           root.querySelector(

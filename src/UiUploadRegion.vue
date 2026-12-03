@@ -13,6 +13,7 @@
   import { useAppConfig } from '#imports'
   import { useComponentProps } from '@nuxt/ui/composables/useComponentProps'
   import { useControlSize } from './controlSize'
+  import { useInputSurface } from './inputSurface'
   import Preview from './UiFilePreview.vue'
   import Progress from './UiUploadProgress.vue'
   import UploadIcon from './icons/upload.vue'
@@ -38,9 +39,15 @@
     color: undefined as string | undefined,
   })
   const size = useControlSize('UiUploadRegion')
+  const inputSize = useControlSize('UiInputFrame')
+  const { classes: surface, variant: inputVariant } = useInputSurface(
+    () => inputSize.value,
+    () => props.binding.invalid || !!props.issue,
+    () => (props.boundary === 'dotted' ? 'ring-0' : undefined),
+  )
   // Native FileUpload's area is a role=button and its single mode truncates
-  // batches. Reuse its public theme and avatar, keeping a group boundary and
-  // one guarded acceptance path for our independently interactive contents.
+  // batches. Reuse its chooser theme and avatar inside the Input surface,
+  // keeping a group boundary and one guarded acceptance path.
   const ui = computed(
     () =>
       tv({ extend: theme, ...appConfig.ui?.fileUpload })({
@@ -71,7 +78,9 @@
     :data-upload-phase="phase"
     :data-upload-error="!!issue || undefined"
     :data-upload-recovery="!!issue || !!progress?.canRetry || undefined"
-    :class="ui.base({ class: 'nuxt-ui-upload-region' })"
+    :class="[surface, 'nuxt-ui-upload-region']"
+    :data-boundary="boundary"
+    :data-native-chooser-focus="inputVariant === 'none' || undefined"
     :data-extent="extent"
     :style="
       allocatedHeight === undefined

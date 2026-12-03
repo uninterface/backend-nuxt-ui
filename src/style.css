@@ -7,9 +7,9 @@
 
 /* Preserve generated input theme utilities and application overrides while
    making their native states work on this compound surface as well. */
-@custom-variant focus (&:focus, &:where(.nuxt-input-frame):focus-within, &:where(.nuxt-input-frame[data-engaged]));
+@custom-variant focus (&:focus, &:where(.nuxt-input-frame, .nuxt-ui-upload-region):focus-within, &:where(.nuxt-input-frame[data-engaged]));
 @custom-variant focus-visible (&:focus-visible, &:where(.nuxt-input-frame):focus-within, &:where(.nuxt-input-frame[data-engaged]), &:where(.nuxt-ui-upload-region):focus-within);
-@custom-variant disabled (&:disabled, &:where(.nuxt-input-frame[data-disabled]), &:where(.nuxt-ui-preview-region[data-disabled]));
+@custom-variant disabled (&:disabled, &:where(.nuxt-input-frame[data-disabled]), &:where(.nuxt-ui-preview-region[data-disabled]), &:where(.nuxt-ui-upload-region[aria-disabled='true']));
 
 .nuxt-app {
   color: var(--ui-text);
@@ -1176,6 +1176,7 @@ body,
   align-items: stretch;
   gap: 0.75rem;
   justify-content: safe center;
+  padding: 1rem;
 }
 .nuxt-ui-upload-region[data-extent='compact'] {
   block-size: 8rem;
@@ -1195,10 +1196,19 @@ body,
   max-inline-size: 100%;
   white-space: normal;
 }
-.nuxt-ui-upload-region[aria-disabled='true'] {
-  /* The drop boundary remains identifiable when the native opacity change
-     alone is subtle against the surrounding page. Keep theme-owned colors. */
-  background-color: var(--ui-bg-muted);
+.nuxt-ui-upload-region[data-dragging] {
+  background-color: color-mix(in srgb, var(--ui-primary) 12%, var(--ui-bg));
+}
+.nuxt-ui-upload-region[data-boundary='dotted']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px dotted var(--tw-ring-color, var(--ui-border));
+  border-radius: inherit;
+  pointer-events: none;
+}
+.nuxt-ui-upload-region[data-boundary='dotted']:focus-within::after {
+  border-width: 2px;
 }
 .nuxt-ui-upload-feedback,
 .nuxt-ui-upload-name {
@@ -1282,7 +1292,7 @@ body,
   white-space: nowrap;
 }
 
-/* UFileUpload supplies the area/spacing/theme classes and UAvatar artwork.
+/* UFileUpload supplies its chooser classes and UAvatar artwork.
    Its private chooser is a real button; the surrounding area is a group. */
 .nuxt-ui-upload-region > .nuxt-ui-upload-choose {
   align-self: stretch;
@@ -1301,15 +1311,37 @@ body,
 .nuxt-ui-upload-choose:disabled {
   cursor: default;
 }
-.nuxt-ui-upload-choose:focus-visible {
-  /* Generated FileUpload focus utilities paint on the containing area. */
+.nuxt-ui-upload-region:not([data-native-chooser-focus])
+  > .nuxt-ui-upload-choose:focus-visible {
+  /* The Input theme paints focus on the region when a boundary is themed. */
   outline: none;
+}
+/* A borderless Input theme needs a cue when focus lands on the group itself. */
+.nuxt-ui-upload-region:where([data-native-chooser-focus]):focus {
+  outline: 2px solid var(--ui-primary);
+  /* Leave the dotted perimeter visible beside the focus outline. */
+  outline-offset: -4px;
 }
 @media (forced-colors: active) {
   .nuxt-ui-upload-region:focus-visible,
   .nuxt-ui-upload-region:has(> .nuxt-ui-upload-choose:focus-visible) {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+  .nuxt-ui-upload-region:where([data-native-chooser-focus]):focus {
+    outline-color: Highlight;
+    outline-offset: -4px;
+  }
+  /* Forced colors replace the drag tint. Keep the drag stroke inside the
+     perimeter and the borderless group's focus outline.
+     https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties */
+  .nuxt-ui-upload-region[data-dragging]::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 2px solid Highlight;
+    border-radius: inherit;
+    pointer-events: none;
   }
 }
 

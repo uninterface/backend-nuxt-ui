@@ -15,6 +15,7 @@ import {
   createUiFileDescriptorFromFile,
   type UiFileDescriptor,
   type UiUploadRegionAction,
+  type UiUploadRegionProps,
 } from '@uninterface/uninterface'
 import { createUiApplication } from '@uninterface/uninterface/setup'
 
@@ -35,6 +36,7 @@ export async function mount() {
     },
   })
   const actions = ref<readonly UiUploadRegionAction[]>()
+  const boundary = ref<UiUploadRegionProps['boundary']>()
   const workflow = createUiUploadRegionControl({
     uploadController: controller,
     destination: { field: uploaded },
@@ -104,6 +106,7 @@ export async function mount() {
                   h(UiUploadRegion, {
                     ...restrictions(),
                     binding: workflow.bindings.region,
+                    boundary: boundary.value,
                     actions: actions.value,
                     ref: handle('upload'),
                   }),
@@ -129,6 +132,7 @@ export async function mount() {
     errors,
     disabled,
     readonly,
+    boundary,
     flush,
     values: () => ({
       file: file.state.input?.name ?? null,
@@ -141,10 +145,15 @@ export async function mount() {
       await workflow.acquire([new File(['failed'], 'failed.txt')])
       await flush()
     },
-    async pendingWithoutActions() {
+    async preparePendingWithoutActions() {
       actions.value = []
       transfer = 'pending'
-      void workflow.acquire([new File(['pending'], 'pending.txt')])
+      await flush()
+    },
+    async resetUpload() {
+      uploaded.reset()
+      actions.value = undefined
+      transfer = 'success'
       await flush()
     },
     async reject() {

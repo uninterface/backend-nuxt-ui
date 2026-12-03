@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test'
-import { createUiTest } from '@uninterface/testing/playwright'
+import {
+  createUiTest,
+  expectContainedFocusPaint,
+} from '@uninterface/testing/playwright'
 import type { Locator, Page } from '@playwright/test'
 import { uiTestAdapter } from './index'
 import type { mount as mountProgress } from './fixtures/progress-bar'
@@ -227,6 +230,107 @@ test('native upload chooser switches its focus treatment during recovery', async
       )
       await page.emulateMedia({ forcedColors: 'none' })
     }
+})
+
+test('a borderless upload shows focus on the chooser, fallback group and recovery actions', async ({
+  page,
+}) => {
+  const openBorderless = createBrowserFixture(
+    (options) =>
+      build(options, {
+        ui: { input: { defaultVariants: { variant: 'none' } } },
+      }),
+    new URL('./fixtures/disabled-surfaces.ts', import.meta.url),
+  )
+  await openBorderless(page)
+  await page.evaluate(async () => {
+    const surface = window as unknown as SurfacesPage
+    surface.fixture = await surface.Fixture.mount()
+  })
+  const host = page.locator('[data-surface=upload]')
+  const region = host.getByRole('group', { name: 'Upload' })
+  const ui = createUiTest(page, uiTestAdapter)
+  for (const forcedColors of ['none', 'active'] as const) {
+    await page.emulateMedia({ forcedColors })
+    for (const mode of ['light', 'dark'] as const) {
+      for (const boundary of ['input', 'dotted'] as const) {
+        await page.evaluate(
+          async ({ mode, boundary }) => {
+            const { fixture } = window as unknown as SurfacesPage
+            fixture.mode(mode)
+            fixture.boundary.value = boundary
+            await fixture.preparePendingWithoutActions()
+          },
+          { mode, boundary },
+        )
+        const { chooser, chooserFocus } = await ui.uploadRegion(region)
+        await host.locator('[data-before]').focus()
+        await expect(region).not.toBeFocused()
+        await page.keyboard.press('Tab')
+        await expect(chooser).toBeFocused()
+        await expectContainedFocusPaint(chooserFocus)
+        await region.locator('input[type=file]').setInputFiles({
+          name: 'pending.txt',
+          mimeType: 'text/plain',
+          buffer: Buffer.from('pending'),
+        })
+        await expect(region).toHaveAttribute('data-upload-phase', 'uploading')
+        await expect(region).toBeFocused()
+        await expectContainedFocusPaint({
+          target: region,
+          kind: 'outline',
+          inset: true,
+        })
+        if (boundary === 'dotted') {
+          const { outlineWidth, outlineOffset } =
+            await measureSurfacePaint(region)
+          expect(
+            Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth),
+          ).toBeLessThan(-1)
+        }
+
+        expect(
+          await page.evaluate(async () => {
+            const { fixture } = window as unknown as SurfacesPage
+            fixture.disabled.value = true
+            await fixture.flush()
+            return fixture.focus('upload')
+          }),
+        ).toBe(false)
+        await expect(region).not.toBeFocused()
+        await expect(region).not.toHaveAttribute('tabindex')
+        await host.locator('[data-before]').focus()
+        await page.keyboard.press('Tab')
+        await expect(host.locator('[data-after]')).toBeFocused()
+
+        await page.evaluate(async () => {
+          const { fixture } = window as unknown as SurfacesPage
+          fixture.disabled.value = false
+          await fixture.resetUpload()
+          await fixture.fail()
+        })
+        const recovery = await ui.uploadRegion(region)
+        await host.locator('[data-before]').focus()
+        await page.keyboard.press('Tab')
+        await expect(recovery.chooser).toBeFocused()
+        await expectContainedFocusPaint(recovery.chooserFocus)
+        for (const name of ['Cancel upload', 'Retry']) {
+          await page.keyboard.press('Tab')
+          const action = region.getByRole('button', { name, exact: true })
+          await expect(action).toBeFocused()
+          await expectContainedFocusPaint({ target: action, kind: 'outline' })
+        }
+        await page.evaluate(() =>
+          (window as unknown as SurfacesPage).fixture.resetUpload(),
+        )
+      }
+    }
+  }
+  expect(
+    await page.evaluate(
+      () => (window as unknown as SurfacesPage).fixture.errors,
+    ),
+  ).toEqual([])
 })
 
 test('feedback footer uses its native action direction', async ({ page }) => {

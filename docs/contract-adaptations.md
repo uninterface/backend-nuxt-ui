@@ -67,7 +67,7 @@ The following mappings describe this installed adapter. Shared strategy requests
 
 | Backend | Presentation and concrete adaptation |
 |---|---|
-| Nuxt UI | UFileUpload's generated theme and UAvatar upload artwork, UProgress and UButton. The native area is role=button and single-file selection truncates batches. The adapter uses the native theme/public primitives with a group boundary and guarded chooser, preserving avatar/area appearance without imposing those conflicting semantics. Application fileUpload theme/default icon/size inputs remain consumed |
+| Nuxt UI | Generated Input theme for the surface, FileUpload chooser styling with UAvatar artwork, plus UProgress and UButton. The separate chooser preserves guarded acquisition and independent actions |
 
 ### Notice variants
 
