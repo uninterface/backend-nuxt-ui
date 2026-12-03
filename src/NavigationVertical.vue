@@ -21,7 +21,7 @@
     type UiEntryViewNode,
     type UiEntryStatusViewBinding,
   } from '@uninterface/uninterface/backend'
-  import NavigationCopy from './NavigationCopy.vue'
+  import NavigationEntryContent from './NavigationEntryContent.vue'
   import EntryBranch from './EntryBranch.vue'
   import EntrySurface from './EntrySurface.vue'
   import { useNativeDirection } from './nativeDirection'
@@ -129,7 +129,7 @@
             :class="ui.label()"
             :data-rail-heading="rail || undefined"
           >
-            <NavigationCopy
+            <NavigationEntryContent
               :icon-column="iconColumn"
               :node="node"
               :ui="ui"
@@ -146,7 +146,7 @@
                   v-bind="scope"
                 />
               </template>
-            </NavigationCopy>
+            </NavigationEntryContent>
           </div>
           <NavigationVertical
             :entries="node.children ?? []"
@@ -191,7 +191,7 @@
               :data-entry-key="node.entry.key"
               :aria-label="node.entry.label"
             >
-              <NavigationCopy
+              <NavigationEntryContent
                 :icon-column="iconColumn"
                 :node="node"
                 :ui="ui"
@@ -209,7 +209,7 @@
                     v-bind="scope"
                   />
                 </template>
-              </NavigationCopy>
+              </NavigationEntryContent>
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent
@@ -260,7 +260,7 @@
             :data-entry-key="node.entry.key"
             :aria-label="node.entry.label"
           >
-            <NavigationCopy
+            <NavigationEntryContent
               :icon-column="iconColumn"
               :node="node"
               :ui="ui"
@@ -278,7 +278,7 @@
                   v-bind="scope"
                 />
               </template>
-            </NavigationCopy>
+            </NavigationEntryContent>
           </DropdownMenuTrigger>
           <DropdownMenuPortal :to="target">
             <EntrySurface
@@ -344,7 +344,7 @@
           "
           @click="activate(node, $event as MouseEvent)"
         >
-          <NavigationCopy
+          <NavigationEntryContent
             :icon-column="iconColumn"
             :node="node"
             :ui="ui"
@@ -362,7 +362,7 @@
                 v-bind="scope"
               />
             </template>
-          </NavigationCopy>
+          </NavigationEntryContent>
           <!-- Keep the themed single-line row and expose its supplemental text. -->
           <span
             v-if="tree && node.entry.description"
