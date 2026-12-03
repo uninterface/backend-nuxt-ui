@@ -4,10 +4,11 @@ Native generated navigation-menu theme with Reka NavigationMenu for horizontal n
 
 All four UiNavMenu presentations are implemented: horizontal, vertical-tree, vertical-popup, and icon-popup. The shared controller owns current/path/requests, while each view owns expansion. Current changes reveal persistent ancestry without opening closed flyouts. Native markup, focus mechanics and styling remain backend-owned. Group and descendant slots preserve leading icons; check selection and shortcut hints are absent from navigation projections.
 
-The `./integration` export supplies the preferred
-`navigation-rail-inline-size` for a host containing the icon rail.
-Read the effective value with `useUiThemeMeasurement`. Set an application
-override through the `measurements` option of `createUiApplication`.
+The `./integration` export supplies theme defaults for
+`navigation-rail-inline-size` (the outer rail host) and
+`navigation-rail-icon-size` (root rail artwork). Read the effective values
+with `useUiThemeMeasurement` and override them through the `measurements`
+option of `createUiApplication`.
 
 With `width` omitted, `horizontal` and `vertical-tree` roots fill the
 parent's offered width. `vertical-popup` and `icon-popup` roots size to their
@@ -34,14 +35,12 @@ Horizontal flyouts share Reka NavigationMenu’s native hover timer across telep
 Vertical roots and all persistent tree levels retain a leading icon column, including empty decorative slots. This keeps hierarchy independent of icon presence and supports consistent icon coordinates across vertical modes. Independent floating surfaces retain per-level icon-presence decisions. Rail labels appear on hover/focus; grouped headings retain hidden accessible text without widening the rail. Fallback artwork is a view projection, never a source mutation.
 
 An unsized `UiIcon` fills the native `navigationMenu.linkLeadingIcon` slot
-in horizontal, labelled vertical and rail navigation. The default is
-`size-5` (20 × 20 CSS px at a 16 px root font size). Flyout entries use
-the native `dropdownMenu.itemLeadingIcon` slot for their menu size.
-Theme changes to either slot also size the artwork. An explicit
-`UiIcon size` in the icon slot retains its own size and centers within
-the slot. Rail rows use the native collapsed theme padding and center
-their icon slots in both directions. With the default theme, an
-intrinsically sized rail row is 32 × 32 CSS px at a 16 px root font size.
+in horizontal and labelled vertical navigation. Flyout entries use the
+native `dropdownMenu.itemLeadingIcon` slot. Theme changes to either slot also
+size the artwork. In rail mode the leading slot dimensions follow
+`navigation-rail-icon-size` and the row uses the native collapsed theme
+padding. An explicit `UiIcon size` in the icon slot retains its own size and
+centers within the slot.
 
 Drawer-based navigation is not a UiNavMenu presentation. Support for a hamburger trigger, drawer container and vertical hierarchy composition is planned; its public API and coordination solution remain undetermined.
 

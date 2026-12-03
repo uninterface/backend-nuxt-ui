@@ -23,7 +23,10 @@ export default {
     },
   },
   icons,
-  measurements: { 'navigation-rail-inline-size': '3rem' },
+  measurements: {
+    'navigation-rail-icon-size': '1.25rem',
+    'navigation-rail-inline-size': '3rem',
+  },
   create({ nativeLocale, i18n }) {
     return {
       plugin,

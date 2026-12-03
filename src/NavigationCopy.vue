@@ -24,7 +24,7 @@
     <span
       v-if="node.entry.icon || iconColumn"
       class="nuxt-navigation-icon"
-      :class="ui.linkLeadingIcon()"
+      :class="[ui.linkLeadingIcon(), { 'nuxt-navigation-rail-icon': rail }]"
       aria-hidden="true"
     >
       <slot

@@ -1099,12 +1099,16 @@ body,
 .nuxt-navbar-links > .nuxt-ui-navigation-surface {
   align-self: stretch;
 }
-/* Native Nuxt sizing belongs to the leading slot. Fill it with the
-   catalogue icon unless the slot author supplied an explicit size. */
+/* The leading slot controls unsized artwork. The rail shares its icon size
+   with adjacent controls through the public theme measurement. */
 .nuxt-navigation-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+.nuxt-navigation-rail-icon {
+  width: var(--uninterface-measure-navigation-rail-icon-size, 1.25rem);
+  height: var(--uninterface-measure-navigation-rail-icon-size, 1.25rem);
 }
 .nuxt-navigation-icon > [data-icon]:not([data-ui-icon-sized]) {
   width: 100%;
