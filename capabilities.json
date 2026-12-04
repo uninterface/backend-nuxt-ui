@@ -102,6 +102,7 @@
     "file.collection.v1",
     "input.temporal.v1",
     "input.frame.v1",
+    "input.number.v1",
     "input.frame.cooperation.v1",
     "input.frame.sizing.v1",
     "input.frame.sizing.v2",

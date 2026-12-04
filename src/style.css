@@ -2423,6 +2423,21 @@ body,
   align-self: baseline;
 }
 
+.nuxt-input-frame[data-ui-number-input] {
+  flex-wrap: nowrap;
+}
+.nuxt-input-frame[data-ui-number-input]
+  > .nuxt-text-input-context
+  > .nuxt-frame-text-editor {
+  align-self: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: none;
+}
+.nuxt-input-frame[data-ui-number-input] .nuxt-frame-text-editor > input {
+  font: inherit;
+  text-align: inherit;
+}
 .nuxt-button {
   flex-wrap: wrap;
   align-content: center;

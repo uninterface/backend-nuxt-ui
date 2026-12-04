@@ -7,8 +7,9 @@
     focusUiTarget,
     useUiButtonPresentation,
   } from '@uninterface/uninterface/backend'
-  import { computed, ref } from 'vue'
+  import { computed, inject, ref, useAttrs } from 'vue'
   import UButton from '@nuxt/ui/components/Button.vue'
+  import { numberInputPresentationKey } from './numberInputPresentation'
   import type { UiButtonViewProps } from '@uninterface/uninterface/backend'
   defineOptions({ inheritAttrs: false })
   const props = withDefaults(defineProps<UiButtonViewProps>(), {
@@ -32,10 +33,20 @@
     hint,
   } = useUiButtonPresentation(props, { collectionActionVariant: 'bordered' })
   const controlSize = useControlSize('UiButton')
+  const attrs = useAttrs()
+  const numberInput = inject(numberInputPresentationKey, undefined)
+  const stepAction =
+    attrs['data-ui-number-step'] === 'increase'
+      ? 'increment'
+      : attrs['data-ui-number-step'] === 'decrease'
+        ? 'decrement'
+        : undefined
+  const number = stepAction ? numberInput : undefined
 </script>
 <template>
   <span
-    class="nuxt-button-host"
+    :class="number && stepAction ? number.ui[stepAction]() : 'nuxt-button-host'"
+    :data-slot="number ? stepAction : undefined"
     :data-ui-button-width="buttonWidth()"
     :data-ui-control-frame="frame?.owner"
   >
@@ -43,30 +54,33 @@
       :block="
         buttonWidth() === undefined ? undefined : buttonWidth() === 'full'
       "
-      :size="controlSize"
+      :size="number ? number.size : controlSize"
       ref="element"
       v-bind="$attrs"
-      class="nuxt-button nuxt-control-focus"
+      :class="number ? 'nuxt-control-focus' : 'nuxt-button nuxt-control-focus'"
       :loading-auto="false"
-      :square="iconOnly()"
+      :square="Boolean(number) || iconOnly()"
+      :icon="number && stepAction ? number.icons[stepAction] : undefined"
       :type="type"
       :form="form"
       :title="hint()"
       :data-ui-button-variant="buttonVariant()"
-      :color="color"
+      :color="number?.color ?? color"
       :variant="
-        buttonVariant() === undefined
-          ? undefined
-          : (
-              {
-                filled: 'solid',
-                outline: 'outline',
-                neutral: 'outline',
-                soft: 'soft',
-                text: 'ghost',
-                icon: 'ghost',
-              } as const
-            )[buttonVariant()!]
+        number
+          ? 'link'
+          : buttonVariant() === undefined
+            ? undefined
+            : (
+                {
+                  filled: 'solid',
+                  outline: 'outline',
+                  neutral: 'outline',
+                  soft: 'soft',
+                  text: 'ghost',
+                  icon: 'ghost',
+                } as const
+              )[buttonVariant()!]
       "
       :disabled="disabled || loading"
       :loading="loading"
@@ -91,6 +105,7 @@
         <slot name="icon" />
       </span>
       <span
+        v-if="!number || !stepAction || !number.icons[stepAction]"
         class="nuxt-button-label"
         :class="{ 'sr-only nuxt-button-label-hidden': iconOnly() }"
       >

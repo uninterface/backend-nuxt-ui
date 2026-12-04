@@ -39,6 +39,11 @@ declare module '#build/ui/input' {
   export default theme
 }
 
+declare module '#build/ui/input-number' {
+  const theme: Record<string, unknown>
+  export default theme
+}
+
 declare module '#build/ui/file-upload' {
   const theme: Record<string, unknown>
   export default theme

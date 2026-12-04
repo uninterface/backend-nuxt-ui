@@ -227,6 +227,8 @@ UiInputFrame composes sub-inputs and supporting content into one input-styled co
 
 ## Shared input frames
 
+`UiNumberInput` uses the generated Nuxt UI InputNumber theme and configured icons. The stack variant uses trailing chevrons. The split variant uses a centered editor with minus and plus at opposite logical edges. The adapter composes native UInput and link-style UButton with InputNumber's sizing and action slots. Reka's number editor parses and formats its own draft on blur, so the shared editor retains the field-owned raw text and decimal stepping.
+
 Framed text editors support `maxWidthCharacters` as an approximate character-cell display cap (`input.frame.sizing.v2`), applied to the real editor allocation while the inner input fills it. It never supplies maxlength or changes parsing. UiInputFrameSpacer receives remaining logical inline space through an automatic start margin after editor growth; it is decorative and has no tab stop. The price example uses eleven cells for ten digits plus a decimal separator and places the spacer after USD. Narrow-width/RTL geometry remains subject to browser verification.
 
 UInput forwards arbitrary data attributes to its native input. Framed editor allocation therefore uses an adapter class on UInput’s root and omits the standalone full-width root class; the inner input fills that allocation. This prevents each editor from occupying a separate row.

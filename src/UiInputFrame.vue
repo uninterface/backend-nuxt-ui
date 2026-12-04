@@ -10,6 +10,8 @@
   } from '@uninterface/uninterface/backend'
   import { useControlSize } from './controlSize'
   import { useInputSurface } from './inputSurface'
+  import { useAttrs } from 'vue'
+  import { provideNumberInputPresentation } from './numberInputPresentation'
   defineOptions({ inheritAttrs: false })
   const props = defineProps<UiInputFrameViewProps>()
   const emit = defineEmits<{ enter: []; leave: [] }>()
@@ -20,7 +22,17 @@
     () => props.descriptionBinding,
     'replace-help',
   )
-  const size = useControlSize('UiInputFrame')
+  const viewAttrs = useAttrs()
+  const numeric = 'data-ui-number-input' in viewAttrs
+  const size = useControlSize(numeric ? 'UiNumberInput' : 'UiInputFrame')
+  const number = numeric
+    ? provideNumberInputPresentation(
+        () => viewAttrs['data-ui-number-input'] === 'split',
+        () => size.value,
+        () => invalid.value,
+        () => props.binding.disabled,
+      )
+    : undefined
   const { classes } = useInputSurface(
     () => size.value,
     () => invalid.value,
@@ -29,7 +41,11 @@
 <template>
   <div
     v-bind="{ ...$attrs, ...attrs }"
-    :class="[classes, 'nuxt-input-frame']"
+    :class="
+      number
+        ? ['nuxt-input-frame', number.ui.root(), number.ui.base()]
+        : ['nuxt-input-frame', classes]
+    "
     :data-disabled="binding.disabled ? '' : undefined"
     :aria-describedby="description"
   >

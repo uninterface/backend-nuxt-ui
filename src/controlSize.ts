@@ -18,6 +18,7 @@ const names = {
   UiField: 'formField',
   UiTextInput: 'input',
   UiInputFrame: 'input',
+  UiNumberInput: 'inputNumber',
   UiPreviewRegion: 'input',
   UiDateInput: 'inputDate',
   UiDateTimeInput: 'inputDate',
