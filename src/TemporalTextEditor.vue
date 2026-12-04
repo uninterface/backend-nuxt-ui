@@ -23,7 +23,7 @@
     // Picker output is canonical, not text to parse with the display adapter.
     props.update(value)
   }
-  defineExpose({ focus: () => editor.value?.focus() ?? Promise.resolve(null) })
+  defineExpose({ focus: () => editor.value?.focus() ?? Promise.resolve(false) })
 </script>
 <template>
   <div

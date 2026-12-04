@@ -26,7 +26,7 @@
   const open = ref(false)
   const portal = useUiOverlayTarget()
   const { setEngaged } = useUiControlFrameParticipant({
-    focus: async () => null,
+    focus: async () => false,
   })
   watch(open, setEngaged, { flush: 'sync' })
   watch(

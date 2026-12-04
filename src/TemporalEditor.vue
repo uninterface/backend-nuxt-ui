@@ -19,7 +19,7 @@
   >()
   const editor = ref<UiFocusHandle>()
   const { frame, setEngaged } = useUiControlFrameParticipant({
-    focus: () => editor.value?.focus() ?? Promise.resolve(null),
+    focus: () => editor.value?.focus() ?? Promise.resolve(false),
     invalid: () => props.binding.invalid,
   })
   const nativeDraft = ref<string>()
@@ -40,7 +40,7 @@
     if (native.value) nativeDraft.value = value
     props.update(value)
   }
-  defineExpose({ focus: () => editor.value?.focus() ?? Promise.resolve(null) })
+  defineExpose({ focus: () => editor.value?.focus() ?? Promise.resolve(false) })
 </script>
 <template>
   <component

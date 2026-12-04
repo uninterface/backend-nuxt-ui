@@ -60,13 +60,13 @@
   )
   const nativeEditor = ref<UiFocusHandle>()
   async function focus() {
-    if (!props.options.range) return editor.value?.focus() ?? null
-    if (nativeRange.value) return nativeEditor.value?.focus() ?? null
+    if (!props.options.range) return editor.value?.focus() ?? false
+    if (nativeRange.value) return nativeEditor.value?.focus() ?? false
     for (const side of ['start', 'end'] as const) {
       const result = await endpoints.get(side)?.focus()
       if (result === true) return true
     }
-    return modeTarget.value?.focus() ?? null
+    return modeTarget.value?.focus() ?? false
   }
   defineExpose({ focus })
 </script>
