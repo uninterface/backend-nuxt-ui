@@ -31,6 +31,7 @@ const names = {
   UiSegmentedSelect: 'radioGroup',
   UiButton: 'button',
   UiBadge: 'badge',
+  UiTree: 'tree',
   UiUploadRegion: 'fileUpload',
 } as const
 export function useControlSize(component: keyof typeof names) {
@@ -56,8 +57,8 @@ export function useControlSize(component: keyof typeof names) {
       return (
         { '-2': 'xs', '-1': 'sm', '0': 'md', '1': 'lg', '2': 'xl' } as const
       )[result.value.value]
-    // UBadge owns its default and does not inherit the adapter's editor size.
-    if (component === 'UiBadge') return undefined
+    // These native components own their default outside the field editor size.
+    if (component === 'UiBadge' || component === 'UiTree') return undefined
     return strategySized.value
       ? (defaults.size ?? 'md')
       : (defaults.size ?? nativeSize.value)

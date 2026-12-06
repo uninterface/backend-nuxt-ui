@@ -1,0 +1,139 @@
+import '@uninterface/backend/style.css'
+import UTree from '@nuxt/ui/components/Tree.vue'
+import {
+  createUiFieldControl,
+  createUiTreeControl,
+  UiButton,
+  UiField,
+  UiTree,
+  type UiTreeSlotProps,
+} from '@uninterface/uninterface'
+import { createUiApplication } from '@uninterface/uninterface/setup'
+import { h, ref } from 'vue'
+
+const branch = { key: 'branch', label: 'Branch' }
+const child = { key: 'child', label: 'Child', icon: 'i-lucide-file' }
+const leaf = { key: 'leaf', label: 'Leaf', icon: 'i-lucide-file' }
+const params = new URLSearchParams(location.search)
+const failure = new TypeError('Branch unavailable')
+const loadErrors = ref<string[]>([])
+let failNext = params.has('failure')
+const control = createUiTreeControl([
+  {
+    ...branch,
+    item: branch,
+    selectable: true,
+    async children() {
+      if (failNext) {
+        failNext = false
+        throw failure
+      }
+      return [{ ...child, item: child }]
+    },
+  },
+  { ...leaf, item: leaf },
+])
+const nativeItems = [{ ...branch, children: [child] }, leaf]
+const field = createUiFieldControl<string[]>([])
+const flat = createUiTreeControl([{ ...leaf, item: leaf }])
+const empty = createUiTreeControl<typeof leaf>([])
+let failRoot: (error: Error) => void
+const firstRootLoad = new Promise<never>((_, reject) => {
+  failRoot = reject
+})
+let firstAttempt = true
+const lazyEmpty = createUiTreeControl<typeof leaf>(() => {
+  if (!firstAttempt) return []
+  firstAttempt = false
+  return firstRootLoad
+})
+const adapterControl = params.has('flat')
+  ? flat
+  : params.get('empty') === 'static'
+    ? empty
+    : params.get('empty') === 'lazy'
+      ? lazyEmpty
+      : control
+const locale = params.get('dir') === 'rtl' ? 'ar' : 'en'
+const app = createUiApplication(
+  {
+    render: () =>
+      h('main', { style: { inlineSize: '320px', margin: 'auto' } }, [
+        h(UTree, {
+          'aria-label': 'Native tree',
+          items: nativeItems,
+          getKey: (item) => item.key,
+          expanded: ['branch'],
+        }),
+        params.has('field')
+          ? [
+              h(UiField, { field, label: 'Tree field' }, () =>
+                h(UiTree, { control, selection: 'multiple' }),
+              ),
+              h(
+                UiButton,
+                { onClick: () => field.reset() },
+                () => 'Reset selection',
+              ),
+              h(
+                'output',
+                { 'aria-label': 'Selected leaf keys' },
+                JSON.stringify(field.state.input),
+              ),
+            ]
+          : h(
+              UiTree,
+              {
+                control: adapterControl,
+                label: 'Adapter tree',
+                onLoadError(error: Error, key?: string) {
+                  loadErrors.value.push(
+                    error === failure
+                      ? `${error.name}: ${key}`
+                      : 'Unexpected error',
+                  )
+                },
+              },
+              {
+                end: ({ item }: UiTreeSlotProps<{ key: string }>) =>
+                  item.key === 'branch'
+                    ? '12 members'
+                    : item.key === 'leaf'
+                      ? '8'
+                      : undefined,
+                empty: params.has('custom-empty')
+                  ? () =>
+                      h(
+                        'strong',
+                        { 'data-ui-tree-empty': 'custom' },
+                        'Custom empty',
+                      )
+                  : undefined,
+              },
+            ),
+        params.has('failure') &&
+          h(
+            'output',
+            { 'aria-label': 'Load errors' },
+            loadErrors.value.join(', '),
+          ),
+        params.has('failure') &&
+          h(
+            UiButton,
+            { onClick: () => control.refresh('branch') },
+            () => 'Reload branch',
+          ),
+        adapterControl === lazyEmpty && [
+          h(UiButton, { onClick: () => failRoot(failure) }, () => 'Fail root'),
+          h(
+            UiButton,
+            { onClick: () => lazyEmpty.refresh() },
+            () => 'Reload root',
+          ),
+        ],
+      ]),
+  },
+  { document, i18n: { locale } },
+)
+const host = document.body.appendChild(document.createElement('div'))
+void app.ui.ready.then(() => app.mount(host))

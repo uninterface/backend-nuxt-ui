@@ -3163,3 +3163,64 @@ body,
 .nuxt-ui-navigation-surface .ui-nav-entry-end:empty {
   display: none;
 }
+
+:where(.nuxt-ui-tree [data-slot='linkLabel']):has(> .ui-tree-content) {
+  flex: 1;
+  min-inline-size: 0;
+}
+.nuxt-ui-tree .ui-tree-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.nuxt-ui-tree .ui-tree-label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nuxt-ui-tree .ui-tree-end:empty {
+  display: none;
+}
+.nuxt-ui-tree .ui-tree-end {
+  flex: none;
+  margin-inline-start: auto;
+  text-align: end;
+  white-space: nowrap;
+}
+.nuxt-ui-tree .nuxt-ui-tree-trailing-spacer {
+  visibility: hidden;
+  pointer-events: none;
+}
+.nuxt-ui-tree
+  [role='treeitem']:not(:has(.ui-tree-end))
+  > .nuxt-ui-tree-trailing-spacer {
+  display: none;
+}
+/* A selectable row has a separate disclosure target. Keep it at least
+   24 px square without changing the native row geometry. */
+.nuxt-ui-tree
+  :is([aria-selected], [aria-checked])
+  > [data-slot='linkTrailing']:not(.nuxt-ui-tree-trailing-spacer) {
+  position: relative;
+}
+.nuxt-ui-tree
+  :is([aria-selected], [aria-checked])
+  > [data-slot='linkTrailing']:not(.nuxt-ui-tree-trailing-spacer)::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inline-size: max(100%, 24px);
+  block-size: max(100%, 24px);
+  transform: translate(-50%, -50%);
+  content: '';
+}
+.nuxt-ui-tree .ui-tree-check {
+  display: inline-flex;
+  flex: none;
+}
+.nuxt-ui-tree .ui-tree-status {
+  margin-block-end: 0.5em;
+}

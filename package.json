@@ -126,6 +126,7 @@
         "testing/table-ssr-native.spec.ts",
         "testing/native-paint.spec.ts",
         "testing/number-input-presentation.spec.ts",
+        "testing/tree-presentation.spec.ts",
         "testing/navbar-insets.spec.ts",
         "testing/rich-notification.spec.ts",
         "testing/record-modal-position.spec.ts",

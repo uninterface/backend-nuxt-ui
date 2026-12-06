@@ -13,6 +13,8 @@ Import the components and `uiControlSize` from `@uninterface/uninterface`, and c
 
 ## Control size
 
+UiTree maps the five requests to `UTree` and its row checkboxes as `xs`, `sm`, `md`, `lg`, and `xl`. Without an agreed request, the tree and checkboxes use their configured native defaults.
+
 UiBadge maps all five steps to UBadge xs/sm/md/lg/xl. An unanswered badge query leaves UBadge’s native configuration in effect.
 
 | Controls | Native levels and mapping |

@@ -306,3 +306,11 @@ Default infinite loading/completion feedback is centered and subordinate to reco
 ## Progress bars
 
 Standalone and upload-hosted bars share `UiProgressBar.vue` and `progress.bar.v1`. Both measured and unknown progress use horizontal bars. See the [shared progress guide](progress.md) for this backend’s native mapping, precise range, semantic color and reduced-motion adaptations. The producer retains operation and announcement ownership.
+
+## Inline trees
+
+A successfully loaded empty root invokes the dedicated empty slot with Core's localized UiEmpty default or the authored replacement. It renders once outside the tree role, with no status role, live region or extra focus target. Root loading uses its own status node. Empty lazy branches display as leaves.
+
+The inline tree renders `UTree` with its native theme, controlled expansion and configured folder and file icons. Branches and leaves use the same leading icon width, including unloaded branches. A lazy branch without children receives the configured folder and chevron through `UTree`'s item options. Core loads children on expansion. The adapter handles the native disclosure target before Reka dispatches its row selection and toggle events. In single selection, activating an unloaded branch label opens it and starts loading. Activating a selected, loaded branch label clears selection. The chevron and directional keys control disclosure independently. The backend restores the list reset that `UTree` expects so its native theme supplies hierarchy indentation. The label stretches and ellipsizes in the space before end metadata and disclosure. When the tree has any branches, a hidden, noninteractive native trailing slot on each leaf keeps metadata aligned before the disclosure column. In a tree of only leaves, metadata reaches the row's normal end inset.
+
+`UTree` has no checkbox option. Multiple selection uses `UCheckbox` in the native leading slot and a non-button row element to keep the checkbox out of a nested button. The row carries the checked or mixed state and roving focus. The checkbox uses `UCheckbox`'s indeterminate value to present mixed state and acts as a pointer target for the same state. Single selection uses the native row selection treatment.

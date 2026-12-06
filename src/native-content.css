@@ -138,6 +138,14 @@
   [data-uninterface-breadcrumbs] a[data-slot='link'] {
     text-decoration: none;
   }
+  /* UTree expects Preflight's zero list spacing. Its theme supplies the
+     nested indentation and guide through the utility layer. */
+  ul[role='tree'][data-slot='root'],
+  ul[role='group'][data-slot='listWithChildren'] {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
   .nuxt-strategy-help,
   .nuxt-strategy-feedback > p {
     margin-block: 0;

@@ -119,6 +119,13 @@ export const uiTestAdapter: UiTestAdapter = {
     }
   },
   checkbox: (control) => control,
+  treeCheckbox(row) {
+    const control = row
+      .locator(':scope > .ui-tree-check')
+      .getByRole('checkbox', { includeHidden: true })
+    return { control, target: control }
+  },
+  treeDisclosure: (row) => row.locator(':scope > [data-slot="linkTrailing"]'),
   select(control) {
     return {
       kind: 'composite',
