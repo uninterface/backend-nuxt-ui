@@ -449,12 +449,6 @@
           </template>
         </UTable>
       </div>
-      <p
-        v-if="!sizing.fits.value"
-        role="status"
-      >
-        {{ sizeConstraintLabel }}
-      </p>
       <div
         v-if="!infinite && failed && failurePlacement === 'append' && !loading"
         ref="failure"
