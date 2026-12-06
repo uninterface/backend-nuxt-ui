@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
 
   import { useUiFieldFailure } from '@uninterface/uninterface/backend'
@@ -59,7 +60,7 @@
       :data-ui-frame-editor="frame?.owner === 'parent' ? '' : undefined"
       :is="multiline ? UTextarea : UInput"
       ref="input"
-      v-bind="$attrs"
+      v-bind="uiNativeAttributes($attrs, 'input')"
       :id="binding.id"
       :type="multiline ? undefined : type"
       :variant="frame?.owner === 'parent' ? 'none' : undefined"

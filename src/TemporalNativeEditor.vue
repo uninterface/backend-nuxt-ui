@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { dateFormatLocale, retainDateFormatFocus } from './dateFormat'
   import {
     computed,
@@ -115,7 +116,7 @@
     :is="nativeComponent"
     :key="precision + ':' + presentation?.hourCycle"
     ref="editor"
-    v-bind="$attrs"
+    v-bind="uiNativeAttributes($attrs, 'input')"
     :id="binding.id"
     :model-value="model"
     :granularity="

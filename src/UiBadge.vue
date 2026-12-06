@@ -1,7 +1,9 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
+  defineOptions({ inheritAttrs: false })
   import type { UiBadgeViewProps } from '@uninterface/uninterface/backend'
   import { useControlSize } from './controlSize'
   defineProps<UiBadgeViewProps>()
@@ -10,6 +12,8 @@
 </script>
 <template>
   <UBadge
+    v-bind="uiNativeAttributes($attrs, 'root')"
+    as="span"
     class="nuxt-badge"
     :color="color === 'danger' ? 'error' : color"
     :variant="variant === 'filled' ? 'solid' : variant"

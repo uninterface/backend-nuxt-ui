@@ -1,23 +1,31 @@
 <script setup lang="ts">
-  import { useUiZView } from '@uninterface/uninterface/backend'
+  import {
+    uiNativeAttributes,
+    useUiZView,
+  } from '@uninterface/uninterface/backend'
   useUiZView()
 
   import type { UiLinkViewProps } from '@uninterface/uninterface/backend'
   import ULink from '@nuxt/ui/components/Link.vue'
 
+  defineOptions({ inheritAttrs: false })
   const props = defineProps<UiLinkViewProps>()
   // ULink reserves type for buttons and treats an empty href as absent.
   // Vue's ^ prefix passes these values to the anchor as native attributes.
-  const destinationAttrs = (type: unknown) => ({
-    ...(props.href === undefined || type === undefined
-      ? {}
-      : { '^type': type }),
-    ...(props.href === '' ? { '^href': '' } : {}),
-  })
+  function destinationAttrs(attrs: Record<string, unknown>) {
+    const { type, ...forwarded } = uiNativeAttributes(attrs, 'anchor')
+    return {
+      ...forwarded,
+      ...(props.href === undefined || type === undefined
+        ? {}
+        : { '^type': type }),
+      ...(props.href === '' ? { '^href': '' } : {}),
+    }
+  }
 </script>
 <template>
   <ULink
-    v-bind="destinationAttrs($attrs.type)"
+    v-bind="destinationAttrs($attrs)"
     :href="href"
     :aria-current="current ? 'page' : undefined"
     :aria-disabled="disabled || undefined"

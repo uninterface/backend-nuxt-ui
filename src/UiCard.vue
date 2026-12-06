@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -11,11 +12,15 @@
   import UCard from '@nuxt/ui/components/Card.vue'
   import type { UiCardViewProps } from '@uninterface/uninterface/backend'
   defineProps<UiCardViewProps>()
+  function cardAttributes(attrs: Record<string, unknown>) {
+    const { title, ...forwarded } = uiNativeAttributes(attrs, 'root')
+    return { ...forwarded, '^title': title }
+  }
 </script>
 <template>
   <UCard
     ref="loadingHost"
-    v-bind="$attrs"
+    v-bind="cardAttributes($attrs)"
     class="nuxt-card"
     :data-card-body="bodyLayout ? 'layout' : undefined"
     :data-card-top-end="$slots['top-end'] ? '' : undefined"

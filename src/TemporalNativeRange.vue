@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZPopup } from '@uninterface/uninterface/backend'
   import { popupTarget } from './zOrder'
   const zPopup = shallowRef<HTMLElement>()
@@ -287,7 +288,7 @@
     <component
       :is="nativeComponent"
       ref="editor"
-      v-bind="$attrs"
+      v-bind="uiNativeAttributes($attrs, 'input')"
       range
       :key="precision + ':' + presentation?.hourCycle"
       :id="binding.id + '-editor'"

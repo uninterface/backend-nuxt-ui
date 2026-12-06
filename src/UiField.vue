@@ -1,8 +1,12 @@
 <script setup lang="ts">
   import { uiFocusPresentation } from './focus'
   import { useUiCollectionHeaderField } from '@uninterface/uninterface/backend'
-  import { useUiZView } from '@uninterface/uninterface/backend'
+  import {
+    uiNativeAttributes,
+    useUiZView,
+  } from '@uninterface/uninterface/backend'
   useUiZView()
+  defineOptions({ inheritAttrs: false })
 
   import { computed, provide, ref } from 'vue'
   import { useControlSize } from './controlSize'
@@ -106,7 +110,7 @@
     "
     :aria-busy="binding.validating || undefined"
     :aria-invalid="binding.issue ? true : undefined"
-    v-bind="binding.group ? uiFocusPresentation : {}"
+    v-bind="{ ...uiNativeAttributes($attrs, 'root'), ...uiFocusPresentation }"
   >
     <legend
       :style="
@@ -168,6 +172,7 @@
     </div>
   </fieldset>
   <UFormField
+    v-bind="uiNativeAttributes($attrs, 'root')"
     ref="element"
     :data-ui-label-align="policy.labelAlignment"
     :data-ui-checkable="policy.checkableMode"

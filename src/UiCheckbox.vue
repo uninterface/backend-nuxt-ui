@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -30,7 +31,7 @@
 <template>
   <UCheckbox
     ref="checkbox"
-    v-bind="$attrs"
+    v-bind="uiNativeAttributes($attrs, 'select')"
     :id="binding.id"
     :model-value="value"
     :color="invalidPresentation ? 'error' : undefined"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -56,7 +57,10 @@
       "
       :size="number ? number.size : controlSize"
       ref="element"
-      v-bind="$attrs"
+      v-bind="uiNativeAttributes(attrs, 'button')"
+      as="button"
+      href=""
+      to=""
       :class="number ? 'nuxt-control-focus' : 'nuxt-button nuxt-control-focus'"
       :loading-auto="false"
       :square="Boolean(number) || iconOnly()"

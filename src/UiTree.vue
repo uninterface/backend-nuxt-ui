@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import {
     useUiTreeView,
     useUiZView,
@@ -162,7 +163,11 @@
       />
     </div>
     <UTree
-      v-bind="{ ...$attrs, ...attributes, ...(size ? { size } : {}) }"
+      v-bind="{
+        ...uiNativeAttributes($attrs, 'root'),
+        ...attributes,
+        ...(size ? { size } : {}),
+      }"
       :items="items"
       :get-key="keyOf"
       :expanded="[...binding.expandedKeys]"

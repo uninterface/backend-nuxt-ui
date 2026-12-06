@@ -5,6 +5,10 @@
 This backend-owned reference records native mappings, support limits and integration decisions. Shared API semantics remain in @uninterface/uninterface; native component names and concrete appearance do not add business-side parameters. This documentation move adds no runtime support or browser acceptance evidence.
 ## Fields, controls and strategies
 
+UiButton forwards the native button attribute channel and keeps the declared element and form action. Use UiLink for destinations. UiBadge forwards passive root attributes and listeners to a span. UiTextInput forwards native editor attributes. UiSelect and UiPaginatorSizeSelect hold USelect to a single-choice model. UiSelect and UiMultiSelect attach caller focus, blur and change listeners to the native trigger. The adapter uses USelect popup events to manage focus exit and uses model updates to report field edits.
+
+UiLink forwards native anchor attributes and uses the Uninterface destination. Checkbox and switch values, multiple-selection policy, temporal segments, disclosure expansion and tree selection remain controlled by their Uninterface views. Field and page-jumper help and error content remain view-owned. UiCard routes advisory `title` to its DOM root and supplies displayed headings through the title or header slot.
+
 Field sizing uses native FormField size/orientation. Ordinary fields support above and both beside alignments; ordinary fieldset groups keep legends above; checkable group titles participate in control-aligned/separated layout. General beside resolves to beside-far, and explicit near/far applies consistently to participating headings. Omitted/show placement resolves reactive native orientation before rendering and checkable adapt selection. Unsupported floating resolves the ordinary visible treatment. Checkable labels remain adjacent except in explicit separated presentation; required annotations default to suffix. Help replacement and below/tooltip failures are supported; embedded requests approximate below.
 
 UiSelect/UiMultiSelect use native USelect. Multiple clear is a compact sibling UButton joined by UFieldGroup, avoiding an interactive child inside the picker trigger. Segmented selection uses RadioGroup table/hidden-indicator presentation with bordered segments. Borders participate in single-row sizing; focus is contained without an extra 3px outer scroll inset. Grouped fields consume native FormField vertical container spacing. The hidden indicator container aligns with the caption baseline; native field baseline behavior is retained. Input frames adapt UInput; browser checks cover native/text endpoints. Full-width buttons use native block facilities.
@@ -20,6 +24,8 @@ UTable uses stable private column render functions/row IDs and manual sorting, f
 Bounded navigation uses UPagination with localized slots; jumper uses horizontal FormField/Input and size uses native select. Footer info sits at start with size → paginator → jumper at end. Narrow navigation uses the sibling window and retains end placement/flexible info space. Context menus update Reka's virtual reference when the viewport changes.
 
 ## Feedback, surfaces and stacking
+
+UiEmpty puts advisory `title` on the DOM root. The default, icon and actions slots supply its visible content. UiNotice forwards ordinary root attributes to UAlert while the Uninterface slots and feedback binding supply its content and actions.
 
 Notices map default/filled/outline/soft to subtle/solid/outline/soft; custom uncolored notices use the neutral palette. Text-led actions retain native padding, hanging their leading inset into notice space while preserving targets.
 

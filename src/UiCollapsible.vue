@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -31,9 +32,11 @@
   function request(value: unknown) {
     if (!props.disabled) emit('update:expanded', value === props.panelId)
   }
+  defineOptions({ inheritAttrs: false })
 </script>
 <template>
   <AccordionRoot
+    v-bind="uiNativeAttributes($attrs, 'root')"
     as-child
     type="single"
     :model-value="expanded ? panelId : ''"

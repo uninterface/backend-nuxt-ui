@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -14,6 +15,7 @@
   }
 
   import type { UiNoticeViewProps } from '@uninterface/uninterface/backend'
+  defineOptions({ inheritAttrs: false })
   const props = defineProps<UiNoticeViewProps>()
   const closeOptions = () =>
     props.dismissible
@@ -25,6 +27,7 @@
 </script>
 <template>
   <UAlert
+    v-bind="uiNativeAttributes($attrs, 'root')"
     class="nuxt-notice"
     :ui="{ actions: 'nuxt-notice-actions' }"
     :data-variant="variant"

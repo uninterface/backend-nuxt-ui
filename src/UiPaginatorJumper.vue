@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -27,9 +28,11 @@
     event.stopPropagation()
     void props.commit('enter')
   }
+  defineOptions({ inheritAttrs: false })
 </script>
 <template>
   <UFormField
+    v-bind="uiNativeAttributes($attrs, 'root')"
     class="nuxt-paginator-jumper"
     orientation="horizontal"
     :ui="{

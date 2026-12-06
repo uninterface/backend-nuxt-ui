@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { onDeactivated, shallowRef as zRef } from 'vue'
   import { useId } from 'vue'
   import {
@@ -14,6 +15,7 @@
 
   import USelect from '@nuxt/ui/components/Select.vue'
   import type { UiPaginatorSizeSelectViewProps } from '@uninterface/uninterface/backend'
+  defineOptions({ inheritAttrs: false })
   defineProps<UiPaginatorSizeSelectViewProps>()
   const opened = zRef(false)
   onDeactivated(() => {
@@ -22,12 +24,14 @@
 </script>
 <template>
   <USelect
+    v-bind="uiNativeAttributes($attrs, 'root')"
     v-model:open="opened"
     :id="zId"
     :portal="portal"
     class="nuxt-paginator-size"
     :aria-label="label"
     :model-value="value"
+    :multiple="false"
     :items="[...options]"
     :disabled="disabled"
     :aria-busy="pending"

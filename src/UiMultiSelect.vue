@@ -14,6 +14,7 @@
   import { computed, onBeforeUnmount, ref } from 'vue'
   import USelect from '@nuxt/ui/components/Select.vue'
   import { selectEscape } from './selectEscape'
+  import { useSelectTriggerAttributes } from './selectTriggerAttributes'
   import UButton from '@nuxt/ui/components/Button.vue'
   import UFieldGroup from '@nuxt/ui/components/FieldGroup.vue'
   import { useAppConfig } from '#imports'
@@ -38,6 +39,9 @@
   const opened = ref(false)
   const { dismiss, escapeContent } = selectEscape(opened)
   const select = ref<{ triggerRef?: HTMLElement; viewportRef?: HTMLElement }>()
+  const triggerAttributes = useSelectTriggerAttributes(
+    () => select.value?.triggerRef,
+  )
   const direction = useNativeDirection(
     () => select.value?.triggerRef?.parentElement ?? undefined,
   )
@@ -158,7 +162,7 @@
         ref="select"
         :portal="overlayTarget ?? true"
         :content="escapeContent"
-        v-bind="$attrs"
+        v-bind="triggerAttributes()"
         :id="binding.id"
         class="w-full min-w-0 nuxt-control-focus"
         :color="invalidPresentation ? 'error' : undefined"
