@@ -13,8 +13,13 @@
   import type { UiCardViewProps } from '@uninterface/uninterface/backend'
   defineProps<UiCardViewProps>()
   function cardAttributes(attrs: Record<string, unknown>) {
-    const { title, ...forwarded } = uiNativeAttributes(attrs, 'root')
-    return { ...forwarded, '^title': title }
+    const {
+      title,
+      '^title': attributeTitle,
+      '.title': propertyTitle,
+      ...forwarded
+    } = uiNativeAttributes(attrs, 'root')
+    return { ...forwarded, '^title': attributeTitle ?? propertyTitle ?? title }
   }
 </script>
 <template>

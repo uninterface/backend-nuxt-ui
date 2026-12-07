@@ -90,6 +90,7 @@
           v-if="message"
           :class="ui.empty(results.length ? { class: 'py-1' } : undefined)"
           role="status"
+          :aria-live="status === 'error' ? 'off' : undefined"
         >
           <small v-if="results.length">{{ message }}</small>
           <template v-else>{{ message }}</template>

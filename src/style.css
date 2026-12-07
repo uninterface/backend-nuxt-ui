@@ -2491,13 +2491,6 @@ body,
   flex-wrap: nowrap;
   gap: 0.25rem;
 }
-.nuxt-paginator-direction {
-  display: inline-block;
-}
-.nuxt-paginator-direction:dir(rtl) {
-  transform: scaleX(-1);
-}
-
 /* Five visible digit cells; native padding/borders are additional, never maxlength. */
 .nuxt-paginator-jumper input {
   box-sizing: content-box;

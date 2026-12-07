@@ -38,6 +38,11 @@ test('breadcrumbs retain native link, label, current and separator themes with a
       try {
         const native = demo.host.querySelector('[data-native]')
         const adapter = demo.host.querySelector('[data-adapter]')
+        assert.ok(native, 'the Nuxt UI reference breadcrumb rendered')
+        assert.ok(
+          adapter,
+          demo.errors.join('\n') || 'the Uninterface breadcrumb rendered',
+        )
         for (const slot of [
           'root',
           'list',

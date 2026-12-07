@@ -304,20 +304,6 @@
     :data-collection-full="height === 'full' || undefined"
   >
     <div
-      v-if="failed && failurePlacement === 'replacement' && !loading"
-      ref="failure"
-      class="nuxt-collection-failure"
-      data-collection-failure="replacement"
-    >
-      <slot
-        name="error"
-        :placement="failurePlacement!"
-        :error="error"
-        :retry="retry"
-        :can-retry="canRetry"
-      />
-    </div>
-    <div
       ref="root"
       v-bind="$attrs"
       class="nuxt-collection"
@@ -366,9 +352,8 @@
                   data-collection-failure="append"
                 >
                   <slot
-                    name="error"
-                    :placement="failurePlacement!"
-                    :error="error"
+                    name="infinity-error"
+                    :error="error!"
                     :retry="retry"
                     :can-retry="canRetry"
                   />
@@ -426,25 +411,16 @@
           </template>
           <template #empty>
             <div
-              v-if="failed && failurePlacement === 'initial' && !loading"
-              ref="failure"
-              class="nuxt-collection-failure"
-              data-collection-failure="initial"
+              v-if="empty"
+              data-collection-empty
             >
               <slot
-                name="error"
-                :placement="failurePlacement!"
-                :error="error"
-                :retry="retry"
-                :can-retry="canRetry"
-              />
+                name="empty"
+                :cause="emptyCause!"
+              >
+                <Empty :label="message" />
+              </slot>
             </div>
-            <slot
-              v-if="empty"
-              name="empty"
-            >
-              <Empty :label="message" />
-            </slot>
             <span v-else />
           </template>
         </UTable>
@@ -456,9 +432,8 @@
         data-collection-failure="append"
       >
         <slot
-          name="error"
-          :placement="failurePlacement!"
-          :error="error"
+          name="infinity-error"
+          :error="error!"
           :retry="retry"
           :can-retry="canRetry"
         />

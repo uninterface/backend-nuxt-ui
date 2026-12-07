@@ -15,7 +15,6 @@
     DropdownMenuSubTrigger,
     DropdownMenuPortal,
   } from 'reka-ui'
-  import UButton from '@nuxt/ui/components/Button.vue'
   import type {
     UiEntryViewNode,
     UiEntryStatusViewBinding,
@@ -35,7 +34,6 @@
   const emit = defineEmits<{
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   defineSlots<{
     entry(props: {
@@ -142,7 +140,6 @@
             :direction="direction"
             @activate="emit('activate', $event)"
             @expand="(key, open) => emit('expand', key, open)"
-            @retry="emit('retry', $event)"
           >
             <template #entry="scope">
               <slot
@@ -216,7 +213,6 @@
                 :direction="direction"
                 @activate="emit('activate', $event)"
                 @expand="(key, open) => emit('expand', key, open)"
-                @retry="emit('retry', $event)"
               >
                 <template #entry="scope">
                   <slot
@@ -300,27 +296,11 @@
       </template>
       <div
         v-if="status?.message"
-        role="status"
+        :role="status.failed ? undefined : 'status'"
         :class="ui.empty()"
       >
         {{ status.message }}
       </div>
-      <DropdownMenuItem
-        v-if="status?.failed"
-        as-child
-        :text-value="status.retryLabel"
-        @select.prevent="emit('retry', parentKey)"
-      >
-        <UButton
-          type="button"
-          color="primary"
-          variant="ghost"
-          class="nuxt-control-focus"
-          :loading-auto="false"
-        >
-          {{ status.retryLabel }}
-        </UButton>
-      </DropdownMenuItem>
     </DropdownMenuGroup>
   </div>
 </template>

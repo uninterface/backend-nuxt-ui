@@ -3,6 +3,7 @@ import { createUiListControl, UiPaginator } from '@uninterface/uninterface'
 import { createUiApplication } from '@uninterface/uninterface/setup'
 
 export async function mountNumberedPaginator() {
+  let total: 0 | 250 | undefined = 250
   const control = createUiListControl<number>({
     itemKey: (item) => item,
     query: { filters: {}, sort: [] },
@@ -12,9 +13,12 @@ export async function mountNumberedPaginator() {
       if (page?.kind !== 'numbered')
         throw new Error('Expected numbered pagination')
       return {
-        items: [1, 2],
+        items: total === 0 ? [] : [1, 2],
         complete: false,
-        pagination: { ...page, total: 250 },
+        pagination:
+          total === undefined
+            ? { ...page, hasNext: page.number === 1 }
+            : { ...page, total },
       }
     },
   })
@@ -39,7 +43,16 @@ export async function mountNumberedPaginator() {
     app.mount(host)
     await control.refresh()
     await nextTick()
-    return { host, errors, dispose }
+    return {
+      host,
+      errors,
+      dispose,
+      async load(nextTotal: typeof total) {
+        total = nextTotal
+        await control.refresh()
+        await nextTick()
+      },
+    }
   } catch (error) {
     dispose()
     throw error

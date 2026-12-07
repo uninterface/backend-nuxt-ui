@@ -187,6 +187,7 @@
     <div
       :id="`${binding.id}-source-status`"
       role="status"
+      :aria-live="status.state === 'error' ? 'off' : undefined"
       :data-uninterface-source-state="status.state"
     >
       {{ status.message }}

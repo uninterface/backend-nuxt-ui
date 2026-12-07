@@ -17,8 +17,16 @@
     "
   >
     <template v-if="empty">
-      <div v-if="!emptyInBody">
-        <slot name="empty"><Empty :label="message" /></slot>
+      <div
+        v-if="!emptyInBody"
+        data-collection-empty
+      >
+        <slot
+          name="empty"
+          :cause="emptyCause!"
+        >
+          <Empty :label="message" />
+        </slot>
       </div>
     </template>
     <Indicator

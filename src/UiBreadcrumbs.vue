@@ -4,7 +4,6 @@
   import { useUiZPart } from '@uninterface/uninterface/backend'
   const vUiZPart = useUiZPart()
 
-  import UButton from '@nuxt/ui/components/Button.vue'
   import { computed } from 'vue'
   import type { UiBreadcrumbsViewProps } from '@uninterface/uninterface/backend'
   import UIcon from '@nuxt/ui/components/Icon.vue'
@@ -100,17 +99,10 @@
     </ol>
     <div
       v-if="status?.message"
-      role="status"
+      :role="status.failed ? undefined : 'status'"
       :aria-busy="status.pending || undefined"
     >
       {{ status.message }}
-      <UButton
-        variant="link"
-        v-if="status.failed"
-        @click="retry?.()"
-      >
-        {{ status.retryLabel }}
-      </UButton>
     </div>
   </nav>
 </template>

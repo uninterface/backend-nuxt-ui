@@ -236,6 +236,8 @@ The frame follows the input theme through the supported setup described above; p
 
 UiUploadRegion uses `ui.input` for its outer surface, with the same variant, color and state utilities as the shared input frame. It uses the `ui.fileUpload` wrapper, avatar and label slots for its chooser. For example, `ui.fileUpload.defaultVariants.size = 'lg'` changes the chooser presentation, subject to explicit size strategies. Avatar artwork also follows `ui.icons.upload`.
 
+An answered `uiControlSize` request targeting `upload-region` maps `-2`, `-1`, `0`, `1` and `2` to `xs`, `sm`, `md`, `lg` and `xl` respectively. The adapter uses that size for the FileUpload theme, chooser avatar and outer Input surface. Without an answer, FileUpload and Input use their normal size defaults.
+
 The adapter uses the generated area chooser treatment inside its own arrangement for optional progress, preview and independent actions. The outer surface follows the Input theme even when a dotted boundary is requested. The backend owns extent and fitting.
 
 

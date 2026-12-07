@@ -41,6 +41,7 @@ export async function mountComparison(customized = false) {
   const errors: string[] = []
   app.config.errorHandler = (error) => errors.push(String(error))
   await app.ui.ready
+  await app.ui.i18n.loadNamespace('uninterface.entries')
   const host = document.createElement('div')
   document.body.append(host)
   app.mount(host)

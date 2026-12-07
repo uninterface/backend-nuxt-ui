@@ -60,6 +60,8 @@
     {
       slot: 'first' as const,
       label: props.firstLabel,
+      enabled: props.canFirst,
+      run: props.first,
       icon:
         presentation.firstIcon ??
         (dir.value === 'rtl'
@@ -69,6 +71,8 @@
     {
       slot: 'prev' as const,
       label: props.previousLabel,
+      enabled: props.canPrevious,
+      run: props.previous,
       icon:
         presentation.prevIcon ??
         (dir.value === 'rtl'
@@ -78,6 +82,8 @@
     {
       slot: 'next' as const,
       label: props.nextLabel,
+      enabled: props.canNext,
+      run: props.next,
       icon:
         presentation.nextIcon ??
         (dir.value === 'rtl'
@@ -87,6 +93,8 @@
     {
       slot: 'last' as const,
       label: props.lastLabel,
+      enabled: props.canLast,
+      run: props.last,
       icon:
         presentation.lastIcon ??
         (dir.value === 'rtl'
@@ -94,7 +102,7 @@
           : config.ui?.icons.chevronDoubleRight),
     },
   ])
-  const labelClass = computed(() =>
+  const ui = computed(() =>
     (
       tv({
         extend: theme,
@@ -103,7 +111,7 @@
         string,
         (options?: Record<string, unknown>) => string
       >
-    )().label({ class: presentation.ui?.label }),
+    )(),
   )
 </script>
 <template>
@@ -160,54 +168,41 @@
               : (presentation.variant ?? 'outline')
           "
           :size="presentation.size"
-          :ui="{ label: labelClass }"
+          :ui="{ label: ui.label({ class: presentation.ui?.label }) }"
           square
         />
       </template>
     </UPagination>
-    <template v-else>
-      <UButton
-        type="button"
-        :disabled="!canFirst"
-        :aria-label="firstLabel"
-        :icon="compact ? controls[0].icon : undefined"
-        @click="first"
-      >
-        <template v-if="!compact">{{ firstLabel }}</template>
-      </UButton>
-      <UButton
-        type="button"
-        :disabled="!canPrevious"
-        :aria-label="previousLabel"
-        :icon="compact ? controls[1].icon : undefined"
-        @click="previous"
-      >
-        <template v-if="!compact">{{ previousLabel }}</template>
-      </UButton>
-      <span
-        v-if="pageLabel"
-        :aria-label="pageLabel"
-      >
-        {{ compact ? page : pageLabel }}
-      </span>
-      <UButton
-        type="button"
-        :disabled="!canNext"
-        :aria-label="nextLabel"
-        :icon="compact ? controls[2].icon : undefined"
-        @click="next"
-      >
-        <template v-if="!compact">{{ nextLabel }}</template>
-      </UButton>
-      <UButton
-        type="button"
-        :disabled="!canLast"
-        :aria-label="lastLabel"
-        :icon="compact ? controls[3].icon : undefined"
-        @click="last"
-      >
-        <template v-if="!compact">{{ lastLabel }}</template>
-      </UButton>
-    </template>
+    <div
+      v-else
+      :class="ui.root({ class: presentation.ui?.root })"
+    >
+      <div :class="ui.list({ class: presentation.ui?.list })">
+        <template
+          v-for="control in controls"
+          :key="control.slot"
+        >
+          <span
+            v-if="control.slot === 'next' && pageLabel"
+            :aria-label="pageLabel"
+          >
+            {{ compact ? page : pageLabel }}
+          </span>
+          <UButton
+            type="button"
+            :class="
+              ui[control.slot]({ class: presentation.ui?.[control.slot] })
+            "
+            :disabled="!control.enabled"
+            :aria-label="control.label"
+            :icon="control.icon"
+            :color="presentation.color ?? 'neutral'"
+            :variant="presentation.variant ?? 'outline'"
+            :size="presentation.size"
+            @click="control.run"
+          />
+        </template>
+      </div>
+    </div>
   </nav>
 </template>

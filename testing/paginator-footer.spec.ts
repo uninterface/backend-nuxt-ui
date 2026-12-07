@@ -55,3 +55,16 @@ test('compact footer pairs the jumper with pagination when it fits', async ({
   await input.press('Enter')
   await expect(footer).toContainText('11–15 of 137 records')
 })
+
+test('the native page-size popup retains single selection', async ({
+  page,
+}) => {
+  await openFixture(page)
+  await page
+    .getByTestId('paginator-footer')
+    .getByRole('combobox')
+    .press('ArrowDown')
+  const listbox = page.getByRole('listbox')
+  await expect(listbox).toHaveCount(1)
+  await expect(listbox).not.toHaveAttribute('aria-multiselectable', 'true')
+})

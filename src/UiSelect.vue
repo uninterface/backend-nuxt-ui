@@ -96,15 +96,6 @@
   function requestLoad() {
     if (!props.binding.disabled) emit('requestLoad')
   }
-  function keydown(event: KeyboardEvent) {
-    if (
-      ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', ' ', 'F4'].includes(
-        event.key,
-      ) ||
-      (event.key.length === 1 && !event.ctrlKey && !event.metaKey)
-    )
-      requestLoad()
-  }
   function update(value: unknown) {
     if (
       typeof value !== 'string' ||
@@ -123,8 +114,8 @@
       emit('update', selected)
   }
   function open(value: boolean) {
+    if (value && !opened.value) requestLoad()
     opened.value = value
-    if (value) requestLoad()
   }
   defineExpose({
     focus: () =>
@@ -181,10 +172,7 @@
           .filter(Boolean)
           .join(' ') || undefined
       "
-      @pointerdown="requestLoad"
-      @click="requestLoad"
       @keydown.capture="dismiss"
-      @keydown="keydown"
       @update:open="open"
       @update:model-value="update"
       @blur="checkBlur"
@@ -246,7 +234,7 @@
     :data-uninterface-source-state="status.state"
     class="sr-only nuxt-select-status"
     role="status"
-    aria-live="polite"
+    :aria-live="status.state === 'error' ? 'off' : undefined"
   >
     {{ status.message }}
   </span>

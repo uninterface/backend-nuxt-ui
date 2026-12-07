@@ -37,7 +37,8 @@ async function mountFooter() {
               'span',
               `${pagination.range.start}–${pagination.range.end} of ${pagination.total} records`,
             ),
-          size: () => h(UiPaginatorSizeSelect, { binding: pagination }),
+          size: () =>
+            h(UiPaginatorSizeSelect, { binding: pagination, multiple: true }),
           paginator: () =>
             h(UiPaginator, { binding: pagination, 'aria-label': 'Pages' }),
           jumper: () => h(UiPaginatorJumper, { binding: pagination }),

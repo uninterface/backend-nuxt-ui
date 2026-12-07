@@ -14,6 +14,15 @@ const openFixture = createBrowserFixture(
 )
 const uiTest = (page: Page) => createUiTest(page, uiTestAdapter)
 
+test('the native choice popup retains single selection', async ({ page }) => {
+  await openFixture(page, { scenario: 'segmented-focus' })
+  const picker = uiTest(page).select({ name: 'Selection' })
+  await picker.open()
+  const listbox = page.getByRole('listbox')
+  await expect(listbox).toHaveCount(1)
+  await expect(listbox).not.toHaveAttribute('aria-multiselectable', 'true')
+})
+
 test('Nuxt UI rich multi-select options use the space available beside the checkmark', async ({
   page,
 }) => {

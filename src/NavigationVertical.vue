@@ -36,7 +36,6 @@
   const emit = defineEmits<{
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   const iconColumn = useUiMenuIconColumn(() => props.entries, {
     group: () => Boolean(props.group),
@@ -156,7 +155,6 @@
             group
             @activate="emit('activate', $event)"
             @expand="(key, open) => emit('expand', key, open)"
-            @retry="emit('retry', $event)"
           >
             <template #entry="scope">
               <slot
@@ -224,7 +222,6 @@
               :parent-key="node.entry.key"
               @activate="emit('activate', $event)"
               @expand="(key, open) => emit('expand', key, open)"
-              @retry="emit('retry', $event)"
             >
               <template #entry="scope">
                 <slot
@@ -296,7 +293,6 @@
                 :direction="direction"
                 @activate="emit('activate', $event)"
                 @expand="(key, open) => emit('expand', key, open)"
-                @retry="emit('retry', $event)"
               >
                 <template #entry="scope">
                   <slot
@@ -382,17 +378,9 @@
     </component>
     <div
       v-if="status?.message"
-      role="status"
+      :role="status.failed ? undefined : 'status'"
     >
       {{ status.message }}
-      <button
-        v-if="status.failed"
-        type="button"
-        :class="ui.link()"
-        @click="emit('retry', parentKey)"
-      >
-        {{ status.retryLabel }}
-      </button>
     </div>
   </nav>
 </template>

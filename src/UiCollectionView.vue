@@ -23,20 +23,6 @@
     :data-collection-full="height === 'full' || undefined"
   >
     <div
-      v-if="failed && failurePlacement === 'replacement' && !loading"
-      ref="failure"
-      class="nuxt-collection-failure"
-      data-collection-failure="replacement"
-    >
-      <slot
-        name="error"
-        :placement="failurePlacement!"
-        :error="error"
-        :retry="retry"
-        :can-retry="canRetry"
-      />
-    </div>
-    <div
       ref="root"
       v-bind="$attrs"
       class="nuxt-collection"
@@ -47,20 +33,6 @@
       :aria-label="scroll !== 'none' ? label : undefined"
       :tabindex="scroll !== 'none' ? 0 : undefined"
     >
-      <div
-        v-if="failed && failurePlacement === 'initial' && !loading"
-        ref="failure"
-        class="nuxt-collection-failure"
-        data-collection-failure="initial"
-      >
-        <slot
-          name="error"
-          :placement="failurePlacement!"
-          :error="error"
-          :retry="retry"
-          :can-retry="canRetry"
-        />
-      </div>
       <ul
         ref="target"
         class="nuxt-collection-cards"
@@ -93,9 +65,8 @@
         data-collection-failure="append"
       >
         <slot
-          name="error"
-          :placement="failurePlacement!"
-          :error="error"
+          name="infinity-error"
+          :error="error!"
           :retry="retry"
           :can-retry="canRetry"
         />
@@ -122,9 +93,12 @@
 
         <template
           v-if="$slots.empty"
-          #empty
+          #empty="values"
         >
-          <slot name="empty" />
+          <slot
+            name="empty"
+            v-bind="values"
+          />
         </template>
       </Status>
     </div>

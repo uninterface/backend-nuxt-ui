@@ -37,7 +37,6 @@
   const emit = defineEmits<{
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   const element = ref<HTMLElement>()
   const direction = useNativeDirection(
@@ -145,7 +144,6 @@
       :presentation="binding.presentation"
       @activate="emit('activate', $event)"
       @expand="(key, open) => emit('expand', key, open)"
-      @retry="emit('retry', $event)"
     >
       <template #entry="scope">
         <slot
@@ -213,7 +211,6 @@
               }"
               @activate="emit('activate', $event)"
               @expand="(key, open) => emit('expand', key, open)"
-              @retry="emit('retry', $event)"
             >
               <template #entry="scope">
                 <slot
@@ -334,7 +331,6 @@
                       :direction="direction"
                       @activate="emit('activate', $event)"
                       @expand="(key, open) => emit('expand', key, open)"
-                      @retry="emit('retry', $event)"
                     >
                       <template #entry="scope">
                         <slot
