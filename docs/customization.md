@@ -3,7 +3,7 @@
 [Documentation index](README.md) · [Application setup](setup.md)
 
 This guide applies to the adapter using Nuxt UI 4.12.0 and Tailwind CSS 4.
-Component presentation remains native; the backend also supplies its documented default fonts.
+Component presentation and the recommended font stack follow Nuxt UI.
 The source-consumption requirements in the setup guide still apply.
 
 ## Use a theme from the Nuxt UI website
@@ -199,8 +199,8 @@ card treatment](presentation.md#cards-and-hierarchy)
 
 ## Default font delivery
 
-See the [default font set and licenses](typography.md). Use `docs/guides/typography.md` in
-Core for delivery and font overrides.
+See [typography and fonts](typography.md) for the native stack, optional web
+fonts, and licenses. Use `docs/guides/typography.md` in Core for font overrides.
 
 ## Shared input frame coverage
 

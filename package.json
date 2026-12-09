@@ -20,6 +20,7 @@
     "./testing/dom": "./testing/dom.mjs",
     "./focus": "./src/focus.ts",
     "./font.css": "./src/font.css",
+    "./font-cdn.css": "./src/font-cdn.css",
     "./font-bundled.css": "./src/font-bundled.css"
   },
   "sideEffects": [

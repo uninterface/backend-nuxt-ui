@@ -8,6 +8,10 @@ npm run build
 npm pack ./dist/package
 ```
 
+The build generates the published `font.css` from `src/font.typography.json`.
+The source build uses a Core development package with `createUiTypographyCss`
+from `@uninterface/uninterface/vite`.
+
 The source checkout builds a public package in `dist/package`. The tarball
 contains compiled view modules, test adapters, declarations, CSS, documentation
 and licenses. Each public `.vue` subpath resolves to its own ESM entry. The

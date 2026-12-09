@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { posix } from 'node:path'
+import { createUiTypographyCss } from '@uninterface/uninterface/vite'
 
 const root = new URL('../', import.meta.url)
 const distribution = new URL('dist/package/', root)
@@ -85,6 +86,7 @@ for (const file of [
   'style.css',
   'native-content.css',
   'font.css',
+  'font-cdn.css',
   'font-bundled.css',
   'font-family.css',
   'docs/setup.md',
@@ -96,5 +98,13 @@ for (const file of [
 ]) {
   assert.ok(files.has(file), `Missing package file ${file}`)
 }
+
+assert.equal(
+  readFileSync(new URL('font.css', distribution), 'utf8'),
+  createUiTypographyCss(
+    JSON.parse(readFileSync(new URL('src/font.typography.json', root), 'utf8')),
+  ),
+  'Packaged font.css must match the native font profile.',
+)
 
 console.log(`${pack.name}@${pack.version}: checked ${files.size} packed files`)

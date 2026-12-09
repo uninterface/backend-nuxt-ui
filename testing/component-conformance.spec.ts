@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { createBrowserFixture } from '@uninterface/testing/fixture-build'
+import { createUiTypographyCss } from '@uninterface/uninterface/vite'
 import {
   createUiTest,
   expectContainedFocusPaint,
@@ -13,6 +14,92 @@ const openFixture = createBrowserFixture(
   new URL('./fixtures/native-conformance.ts', import.meta.url),
 )
 const uiTest = (page: Page) => createUiTest(page, uiTestAdapter)
+
+const openNativeTypography = createBrowserFixture(
+  build,
+  new URL('./fixtures/native-typography.ts', import.meta.url),
+)
+
+test('native font preset preserves the expected family order', async ({
+  page,
+}) => {
+  await openNativeTypography(page)
+  const families = await page.locator('html').evaluate((element) =>
+    getComputedStyle(element)
+      .fontFamily.split(',')
+      .map((family) => family.replace(/["']/g, '').trim()),
+  )
+  expect(families).toEqual([
+    '-apple-system',
+    'BlinkMacSystemFont',
+    'Segoe UI',
+    'Roboto',
+    'Helvetica Neue',
+    'Noto Sans',
+    'Arial',
+    'sans-serif',
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol',
+    'Noto Color Emoji',
+  ])
+})
+
+test('native monospace honors toolkit tokens and application profiles', async ({
+  page,
+}) => {
+  await openNativeTypography(page)
+  await page.locator('body').evaluate((body) => {
+    body.innerHTML = `
+      <pre id="outside">Outside code</pre>
+      <section id="scope">
+        <pre id="source" lang="ja">Code <span id="tagged" lang="en">English</span></pre>
+      </section>
+    `
+  })
+  await page.addStyleTag({
+    content: `
+      :root { --default-mono-font-family: Consolas, monospace; }
+      #scope { --default-mono-font-family: Courier, monospace; }
+    `,
+  })
+  const outside = page.locator('#outside')
+  const source = page.locator('#source')
+  const tagged = page.locator('#tagged')
+  await expect(outside).toHaveCSS('font-family', 'Consolas, monospace')
+  await expect(source).toHaveCSS('font-family', 'Courier, monospace')
+  await expect(tagged).toHaveCSS('font-family', 'Courier, monospace')
+
+  const explicitFont = await page.addStyleTag({
+    content: '#source { font-family: Verdana, monospace; }',
+  })
+  await expect(tagged).toHaveCSS('font-family', 'Verdana, monospace')
+  await explicitFont.evaluate((style) => style.parentNode?.removeChild(style))
+
+  await page.addStyleTag({
+    content: createUiTypographyCss({
+      languages: { ja: { monospace: ['Menlo', 'monospace'] } },
+    }),
+  })
+  await expect(outside).toHaveCSS('font-family', 'Consolas, monospace')
+  await expect(source).toHaveCSS('font-family', 'Menlo, monospace')
+  await expect(tagged).toHaveCSS('font-family', 'Courier, monospace')
+
+  await page.addStyleTag({
+    content: createUiTypographyCss({
+      mode: 'preset',
+      monospace: ['Monaco', 'monospace'],
+    }),
+  })
+  await expect(source).toHaveCSS('font-family', 'Menlo, monospace')
+  await expect(tagged).toHaveCSS('font-family', 'Monaco, monospace')
+  await page.addStyleTag({
+    content:
+      '#scope { --uninterface-font-monospace-family: Georgia, monospace; }',
+  })
+  await expect(source).toHaveCSS('font-family', 'Georgia, monospace')
+  await expect(tagged).toHaveCSS('font-family', 'Georgia, monospace')
+})
 
 test('the native choice popup retains single selection', async ({ page }) => {
   await openFixture(page, { scenario: 'segmented-focus' })

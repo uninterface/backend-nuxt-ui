@@ -671,15 +671,61 @@
   [lang] {
     --font-sans: var(
       --uninterface-font-family,
-      var(--uninterface-font-set-family, system-ui, sans-serif)
+      var(
+        --uninterface-font-profile-family,
+        var(--uninterface-font-set-family, system-ui, sans-serif)
+      )
     );
   }
 }
 
 :root,
 body,
-[lang]:where(:not(code, pre, kbd, samp)) {
+[lang]:where(:not(code, pre, kbd, samp, :is(code, pre, kbd, samp) *)) {
   font-family: var(--font-sans);
+}
+
+/* Resolve the toolkit token again on technical text so section overrides
+   reach the fallback instead of inheriting the computed root value.
+   https://www.w3.org/TR/css-variables-1/#cycles */
+:root,
+:where(code, pre, kbd, samp),
+:where(code, pre, kbd, samp) :where([lang]) {
+  --uninterface-native-monospace-family: var(
+    --default-mono-font-family,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace
+  );
+}
+
+/* Keep language-tagged descendants in the monospace role. A tagged span
+   inherits its ancestor's font when no monospace stack is configured. */
+:where(code, pre, kbd, samp),
+:where(code, pre, kbd, samp) :where([lang]) {
+  --uninterface-resolved-monospace-family: var(
+    --uninterface-font-monospace-family,
+    var(
+      --uninterface-font-profile-monospace-family,
+      var(--uninterface-font-set-monospace-family)
+    )
+  );
+}
+
+:where(code, pre, kbd, samp) {
+  font-family: var(
+    --uninterface-resolved-monospace-family,
+    var(--uninterface-native-monospace-family)
+  );
+}
+
+:where(code, pre, kbd, samp) :where([lang]) {
+  font-family: var(--uninterface-resolved-monospace-family, inherit);
 }
 
 /* Scroll hosts own an inward indicator; descendant clearance is inside their padding. */

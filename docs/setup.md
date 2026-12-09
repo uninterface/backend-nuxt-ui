@@ -37,7 +37,7 @@ Use the adapter hook for Tailwind processing, generated themes and the guarded n
 ## Initialize the application
 
 Continue at **Initialize the application** in the installed Core guide.
-Its example already includes `@uninterface/backend/style.css`.
+Use the typography imports below for this adapter.
 The stylesheet includes Tailwind and Nuxt UI themes, with document-wide effects. See [native content](native-html.md) for the resulting baseline.
 
 Core installs the adapter’s per-application Nuxt UI context, including its locale, tooltip, portal and overlay providers. Use the adapter’s integration for those views.
@@ -46,9 +46,16 @@ Core installs the adapter’s per-application Nuxt UI context, including its loc
 
 ## Typography
 
-See the [default font set](typography.md#default-font-set). Follow
-`docs/guides/typography.md` in the installed Core package to enable it
-or choose a different font set.
+Import this adapter’s native font stack before its backend stylesheet:
+
+```ts
+import '@uninterface/backend/font.css'
+import '@uninterface/backend/style.css'
+```
+
+For CDN or local delivery, use an [optional web font entry](typography.md#default-font-set)
+in place of `font.css`. See the [native font stack](typography.md#native-font-stack)
+for the family order and application override.
 
 ## Check the assembled application
 

@@ -1,0 +1,49 @@
+{
+  "mode": "preset",
+  "text": [
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "Segoe UI",
+    "Roboto",
+    "Helvetica Neue",
+    "Noto Sans",
+    "Arial",
+    "sans-serif",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    "Noto Color Emoji"
+  ],
+  "languages": {
+    "zh-Hans, zh-CN, zh-SG": {
+      "text": {
+        "before": "sans-serif",
+        "families": ["Noto Sans CJK SC"]
+      }
+    },
+    "zh-Hant, zh-TW, zh-MO": {
+      "text": {
+        "before": "sans-serif",
+        "families": ["Noto Sans CJK TC"]
+      }
+    },
+    "zh-HK, zh-Hant-HK": {
+      "text": {
+        "before": "sans-serif",
+        "families": ["Noto Sans CJK HK"]
+      }
+    },
+    "ja": {
+      "text": {
+        "before": "sans-serif",
+        "families": ["Noto Sans CJK JP"]
+      }
+    },
+    "ko": {
+      "text": {
+        "before": "sans-serif",
+        "families": ["Noto Sans CJK KR"]
+      }
+    }
+  }
+}

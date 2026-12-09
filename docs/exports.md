@@ -8,8 +8,9 @@ setup](setup.md) · [Documentation index](README.md)
 | `@uninterface/backend` | `uiBackend` descriptor and theme types. |
 | `@uninterface/backend/capabilities.json` | [Declared capabilities](../capabilities.json). |
 | `@uninterface/backend/style.css` | Document and component styles. |
-| `@uninterface/backend/font.css` | Network entry for the [default font set](typography.md#default-font-set). |
-| `@uninterface/backend/font-bundled.css` | Bundled entry for the same font set. |
+| `@uninterface/backend/font.css` | [Native font stack](typography.md#native-font-stack) with no font delivery. |
+| `@uninterface/backend/font-cdn.css` | CDN entry for the [default web font set](typography.md#default-font-set). |
+| `@uninterface/backend/font-bundled.css` | Local assets for the same web font set. |
 | `@uninterface/backend/vite` | `backendPlugins()`. Required build hook for Tailwind and generated Nuxt UI themes. [Vite setup](setup.md#configure-vite). |
 | `@uninterface/backend/integration` | Default integration descriptor for `createUiApplication`. |
 | `@uninterface/backend/layout` | `uiLayoutPresentation` spacing for shared layouts. |
