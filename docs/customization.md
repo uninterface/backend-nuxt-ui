@@ -187,50 +187,34 @@ These describe toolkit facilities; the adapter limits above still apply.
 
 ## Verify a customized presentation
 
-Check the same business components with and without your customization: filled
-and outline buttons, disabled/loading states, field help/errors, select and menu
-popups, icons, layout wrapping and scrolling. Confirm visible keyboard focus and
-readable text. Check both supported color modes, including an already-open popup.
-Do not infer whole-application coverage from a single button or claim WCAG
-conformance from a theme's name. Customization must preserve Uninterface's model,
-validation, selection and interaction contracts.
+Use `docs/guides/testing.md` in Core for shared acceptance and [native testing](testing.md) for local commands.
 
-Keep theme authoring in application setup and styles; business views should not
-need native toolkit props or per-component CSS to activate the theme. An existing
-color role can be recolored without changing its meaning. Adding a role requires
-backend implementation and capability support across all relevant components;
-CSS alone does not extend Uninterface's theme vocabulary.
+Use the adapter settings documented above at application setup.
 
 ## Portable card hierarchy customization
 
-For changes that should survive switching backends, configure a shared strategy in an application-owned Vue composition; no additional stylesheet is required:
-
-```vue
-<script setup lang="ts">
-import { UiStrategy, uiCardPresentation } from '@uninterface/uninterface'
-const cards = uiCardPresentation({
-  [-2]: { color: 'primary', border: 'double' },
-  [-1]: { color: 'primary', elevation: 'flat' },
-  1: { header: 'band', density: 'compact' },
-  2: { color: 'secondary', surface: 'tinted' },
-})
-</script>
-<template><UiStrategy :use="cards"><slot /></UiStrategy></template>
-```
-
-Place the application's cards under this composition. Omitted properties retain the shared defaults. Each UiCard can override its effective role with color, or explicitly request neutral with :color="null". Customizing palette values remains an application theme task using the setup above; raw CSS/native variant names do not belong in this map. The same configuration works across conforming adapters, with each retaining its own concrete theme values. [Presentation mappings](presentation.md#cards-and-hierarchy) specify which native values are consumed. Test nested/peer cards, headerless units, both color modes and narrow layouts before adopting a custom profile.
+For a portable card profile, use
+`docs/guides/cards.md#customize-hierarchy-once-reuse-it-across-backends` in Core. [Native
+card treatment](presentation.md#cards-and-hierarchy)
 
 ## Default font delivery
 
-Import a selected font.css or font-bundled.css entry first, then the stable backend style.css. Omit font imports for system or application-owned fonts, using --uninterface-font-family for a complete override. See [typography](typography.md) for all four choices, setup steps, CSP sources, licenses and limits.
-
-The ordinary font setup offers four choices: backend or Uninterface default, each with Network or Bundled delivery. Import one font entry before the stable backend stylesheet, following [typography](typography.md); the Uninterface choices require the optional `@uninterface/fonts` package.
+See the [default font set and licenses](typography.md). Use `docs/guides/typography.md` in
+Core for delivery and font overrides.
 
 ## Shared input frame coverage
 
-Nuxt UI has no generic public input frame. This adapter applies the generated Input theme base slot and application ui.input configuration to one compound surface. Backend CSS extends Tailwind focus/focus-visible/disabled variants specifically for this surface so descendant focus and shared disabled state retain the generated theme utilities. Ordinary controls retain their native selectors. The adapter does not render a hidden UInput. Input color/variant defaults and the size strategy are consumed; input-specific icons, loading, fixed-width, native validation and arbitrary UInput props are not frame APIs. UFieldGroup is not used as a substitute.
+The adapter’s [native input-frame treatment](presentation.md#shared-input-frames) uses the
+theme inputs above. Core’s `docs/guides/input-frames.md` covers composition.
 
-The frame follows the input theme through the supported setup described above; private adapter selectors are not a stable public styling API. Check ordinary inputs beside the compound frame under the chosen light/dark theme, sizes, focus, invalid, disabled and readonly states. Interior part wrapping is adapter-owned and is not a global layout-spacing customization contract. See [presentation mappings](presentation.md#shared-input-frames) for limits.
+Nuxt UI has no generic public input frame. This adapter applies the generated Input theme
+base slot and application ui.input configuration to one compound surface. Backend CSS
+extends Tailwind focus/focus-visible/disabled variants specifically for this surface so
+descendant focus and shared disabled state retain the generated theme utilities. Ordinary
+controls retain their native selectors. The adapter does not render a hidden UInput. Input
+color/variant defaults and the size strategy are consumed; input-specific icons, loading,
+fixed-width, native validation and arbitrary UInput props are not frame APIs. UFieldGroup
+is not used as a substitute.
 
 ## Upload-region native presentation
 
@@ -243,7 +227,8 @@ The adapter uses the generated area chooser treatment inside its own arrangement
 
 ## Drawers and popovers
 
-UiDrawer (modal and retained panel modes) and UiPopover consume this backend's normal surface, typography and color-mode setup. The adapter renders native-themed content over browser dialog/manual-popover hosting so Uninterface remains the only lifecycle and stacking owner. Application styles load after backend style.css; preserve hidden/inert behavior, bounded scrolling, focus treatment and core-owned stacking when customizing. Popups are teleported to body or the owning overlay; scope application theme variables accordingly. Toolkit snap-point/resizing and gesture-tuning options and docked/compact drawer allocation are not exposed. Layout peer spacing remains owned by the existing layout components.
+See [native drawer integration](floating-panels.md#native-integration) and Core’s
+`docs/guides/drawers-and-popovers.md` for the shared surface behavior.
 
 UiDrawer uses Nuxt Drawer theme slots and Vaul's native gesture/handle primitives over the existing browser surface host. Both modes show a functional handle and direction-specific exposed corners by default. See [native dragging and adaptations](presentation.md#uidrawer-native-dragging). Upstream component props do not automatically become Uninterface props.
 
@@ -261,4 +246,4 @@ UiPopover enables the native optional arrow by default. `ui.popover.arrow` theme
 
 ## Remaining popup-arrow limits
 
-The general UiPopover enables the native optional arrow by default. Scalar/range calendar popovers and UiSuggestions have not yet adopted this selected default. UiTooltip, the next-day temporal hint, select/multiselect, page-size selection, and dropdown/navigation compositions also leave native optional arrow facilities off in ordinary setup; those optional family defaults are distinct from the explicitly selected popover default. Field-failure tooltips already enable arrows. These limits do not imply that native arrows are unavailable.
+Scalar and range calendar popovers and `UiSuggestions` omit the decorative arrow. `UiTooltip`, the next-day temporal hint, select and multiselect popups, page-size selection, and dropdown and navigation menus use arrowless presentation by default. Field-failure tooltips enable the native arrow.
