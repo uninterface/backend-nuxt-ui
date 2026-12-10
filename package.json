@@ -1,6 +1,6 @@
 {
   "name": "@uninterface/backend-nuxt-ui",
-  "version": "4.12.0",
+  "version": "4.12.1-dev",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -41,9 +41,9 @@
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",
-    "@uninterface/fonts": "0.1.0",
-    "@uninterface/testing": "0.1.0",
-    "@uninterface/uninterface": "0.1.0",
+    "@uninterface/fonts": "git+https://github.com/uninterface/fonts.git#main",
+    "@uninterface/testing": "git+https://github.com/uninterface/testing.git#main",
+    "@uninterface/uninterface": "git+https://github.com/uninterface/uninterface.git#main",
     "@vitejs/plugin-vue": "6.0.10",
     "jsdom": "27.4.0",
     "typescript": "5.9.3",
@@ -160,8 +160,8 @@
     "test:browser": "playwright test --config testing/playwright.config.ts"
   },
   "peerDependencies": {
-    "@uninterface/testing": "^0.1.0",
-    "@uninterface/uninterface": "^0.1.0",
+    "@uninterface/testing": "^0.2.0-dev",
+    "@uninterface/uninterface": "^0.2.0-dev",
     "vite": "^7.3.7 || ~8.1.6 || ~8.2.4 || ^8.3.3",
     "vue": "^3.5.18"
   },
