@@ -13,9 +13,14 @@
   // ULink reserves type for buttons and treats an empty href as absent.
   // Vue's ^ prefix passes these values to the anchor as native attributes.
   function destinationAttrs(attrs: Record<string, unknown>) {
-    const { type, ...forwarded } = uiNativeAttributes(attrs, 'anchor')
+    const {
+      type,
+      'aria-current': current,
+      ...forwarded
+    } = uiNativeAttributes(attrs, 'anchor')
     return {
       ...forwarded,
+      'aria-current': props.current ? 'page' : current,
       ...(props.href === undefined || type === undefined
         ? {}
         : { '^type': type }),
@@ -27,9 +32,7 @@
   <ULink
     v-bind="destinationAttrs($attrs)"
     :href="href"
-    :aria-current="current ? 'page' : undefined"
     :aria-disabled="disabled || undefined"
-    :tabindex="disabled ? 0 : undefined"
     :disabled="disabled"
     :raw="unstyled"
     :as="

@@ -9,12 +9,16 @@ For navigation modes, the `end` slot and current-location behavior, see
 
 ## Native width and rail
 
-Horizontal and vertical-tree menus fill the offer. Vertical-popup and icon-popup size to
+Horizontal and vertical-tree menus fill the offer. Vertical-popup menus size to
 their content. Authored leaf end content uses the native item width while an entry
 description remains available to assistive technology.
 
-The icon rail defaults to `3rem` wide with `1.25rem` icons. For Core versions
-that expose the `measurements` option, see **Theme measurements** in the
+The icon rail defaults to `3rem` wide with `1.25rem` icons. The
+`navigation-rail-inline-size` theme measurement sets the rail width and
+aligns the labeled root leading column to its center. Persistent submenu
+levels retain the native indentation and guide line. Choose a width that
+fits the icon artwork and the row's hit area. For Core versions that
+expose the `measurements` option, see **Theme measurements** in the
 corresponding Core guide index for application overrides.
 
 ## Vertical navbar

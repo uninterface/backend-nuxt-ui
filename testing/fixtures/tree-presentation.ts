@@ -6,6 +6,7 @@ import {
   UiButton,
   UiField,
   UiTree,
+  type UiBranchLoadErrorContext,
   type UiTreeSlotProps,
 } from '@uninterface/uninterface'
 import { createUiApplication } from '@uninterface/uninterface/setup'
@@ -17,6 +18,7 @@ const leaf = { key: 'leaf', label: 'Leaf', icon: 'i-lucide-file' }
 const params = new URLSearchParams(location.search)
 const failure = new TypeError('Branch unavailable')
 const loadErrors = ref<string[]>([])
+const retryBranch = ref<() => Promise<void>>()
 let failNext = params.has('failure')
 const control = createUiTreeControl([
   {
@@ -86,12 +88,17 @@ const app = createUiApplication(
               {
                 control: adapterControl,
                 label: 'Adapter tree',
-                onLoadError(error: Error, key?: string) {
+                onLoadError(
+                  error: Error,
+                  { parentKey }: UiBranchLoadErrorContext,
+                ) {
                   loadErrors.value.push(
                     error === failure
-                      ? `${error.name}: ${key}`
+                      ? `${error.name}: ${parentKey}`
                       : 'Unexpected error',
                   )
+                  if (error === failure && parentKey !== undefined)
+                    retryBranch.value = () => adapterControl.refresh(parentKey)
                 },
               },
               {
@@ -120,7 +127,10 @@ const app = createUiApplication(
         params.has('failure') &&
           h(
             UiButton,
-            { onClick: () => control.refresh('branch') },
+            {
+              disabled: retryBranch.value === undefined,
+              onClick: () => retryBranch.value?.(),
+            },
             () => 'Reload branch',
           ),
         adapterControl === lazyEmpty && [

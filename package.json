@@ -123,6 +123,7 @@
         "browser": "testing/native-reference.spec.ts"
       },
       "browser": [
+        "testing/navigation-rail-width.spec.ts",
         "testing/avatar-shape.spec.ts",
         "testing/table-ssr-native.spec.ts",
         "testing/native-paint.spec.ts",

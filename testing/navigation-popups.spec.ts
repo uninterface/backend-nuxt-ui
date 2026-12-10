@@ -28,7 +28,7 @@ for (const mode of ['horizontal', 'vertical-popup', 'icon-popup']) {
     if (mode === 'icon-popup') {
       const leaf = preview.locator('[data-entry-key="overview"]')
       for (const row of [trigger, leaf]) {
-        await expect(row).toHaveCSS('width', '32px')
+        await expect(row).toHaveCSS('width', '48px')
         await expect(row).toHaveCSS('height', '32px')
       }
     }

@@ -1180,8 +1180,21 @@ body,
 .nuxt-navigation-vertical[data-rail] [data-entry-key] {
   justify-content: center;
 }
-.nuxt-navigation-vertical[data-rail] {
-  inline-size: max-content;
+.nuxt-ui-navigation-surface > .nuxt-navigation-vertical[data-rail] {
+  inline-size: var(--uninterface-measure-navigation-rail-inline-size, 3rem);
+  max-inline-size: 100%;
+}
+/* The Nuxt UI 4.12.0 navigation theme uses a size-5 leading icon. Keep its
+   artwork and gap, and offset the labeled rows from the effective rail
+   center. Nested tree lists retain their native relative indentation. */
+.nuxt-navigation-vertical:not([data-rail]) .nuxt-navigation-link {
+  padding-inline-start: max(
+    0px,
+    calc(
+      var(--uninterface-measure-navigation-rail-inline-size, 3rem) / 2 -
+        var(--spacing, 0.25rem) * 2.5
+    )
+  );
 }
 
 .nuxt-ui-navigation-surface [data-rail-heading] {
