@@ -1,6 +1,6 @@
 {
   "name": "@uninterface/backend-nuxt-ui",
-  "version": "4.12.1-dev",
+  "version": "4.12.2-dev",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -160,8 +160,8 @@
     "test:browser": "playwright test --config testing/playwright.config.ts"
   },
   "peerDependencies": {
-    "@uninterface/testing": "^0.2.0-dev",
-    "@uninterface/uninterface": "^0.2.0-dev",
+    "@uninterface/testing": "^0.3.0-dev",
+    "@uninterface/uninterface": "^0.3.0-dev",
     "vite": "^7.3.7 || ~8.1.6 || ~8.2.4 || ^8.3.3",
     "vue": "^3.5.18"
   },
