@@ -91,7 +91,7 @@ export default function createBackendPlugins(options = {}) {
             .endsWith('/@nuxt/ui/dist/runtime/composables/useLocale.js')
         )
           return
-        // Nuxt UI 4.12.0 shares the first client injection through VueUse.
+        // Nuxt UI 4.13.0 shares the first client injection through VueUse.
         // Keep its native translator and context, but resolve it per caller so
         // independent Vue apps/SSR hydration cannot borrow another app's locale.
         const declaration =

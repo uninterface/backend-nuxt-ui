@@ -4,7 +4,7 @@ Follow these adapter steps alongside Core’s shared application setup.
 
 ## Requirements
 
-This adapter uses Nuxt UI 4.12.0 in a Vue/Vite application. Its build hook requires Vite `^7.3.7 || ~8.1.6 || ~8.2.4 || ^8.3.3` with a compatible `@vitejs/plugin-vue`. Keep Nuxt UI, direct Reka imports and vaul-vue on the same pinned Reka UI 2.11.0 instance.
+This adapter uses Nuxt UI 4.13.0 in a Vue/Vite application. Its build hook requires Vite `^7.3.7 || ~8.1.6 || ~8.2.4 || ^8.3.3` with a compatible `@vitejs/plugin-vue`. Keep Nuxt UI, direct Reka imports and vaul-vue on the same pinned Reka UI 2.11.0 instance.
 
 ## Select the backend
 

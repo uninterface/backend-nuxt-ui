@@ -35,7 +35,7 @@ export function nativeIconsPlugin(plugins) {
     },
     async load(id) {
       if (id !== 'virtual:nuxt-ui-icons') return
-      // Nuxt UI 4.12.0 serializes its merged configuration as a JSON export.
+      // Nuxt UI 4.13.0 serializes its merged configuration as a JSON export.
       // Read that actual configuration, including overrides, rather than copy
       // the toolkit's default icon list into the adapter.
       const source = await configPlugin.load.call(

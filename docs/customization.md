@@ -2,7 +2,7 @@
 
 [Documentation index](README.md) · [Application setup](setup.md)
 
-This guide applies to the adapter using Nuxt UI 4.12.0 and Tailwind CSS 4.
+This guide applies to the adapter using Nuxt UI 4.13.0 and Tailwind CSS 4.
 Component presentation and the recommended font stack follow Nuxt UI.
 The source-consumption requirements in the setup guide still apply.
 
@@ -12,7 +12,7 @@ A theme made at [ui.nuxt.com/theme](https://ui.nuxt.com/theme) is configuration
 and styling for Nuxt UI, not an Uninterface backend package. Inspect the exported
 files rather than assuming that copying a Nuxt application file activates it in
 a Vue/Vite application. Export formats may change; compare their settings with
-Nuxt UI 4.12.0 before applying them.
+Nuxt UI 4.13.0 before applying them.
 
 | Exported content | Use with this adapter today |
 | --- | --- |

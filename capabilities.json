@@ -3,7 +3,7 @@
   "name": "@uninterface/backend-nuxt-ui",
   "backend": {
     "name": "@nuxt/ui",
-    "version": "4.12.0"
+    "version": "4.13.0"
   },
   "provides": [
     "tree.inline.v1",

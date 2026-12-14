@@ -13,7 +13,7 @@
     dir: props.dir,
   }))
 
-  // Match Nuxt UI 4.12.0 App's provider setup for the adapter's locale and
+  // Match Nuxt UI 4.13.0 App's provider setup for the adapter's locale and
   // direction. Uninterface mounts its own toast views through the app slot.
   provide(localeContextInjectionKey, locale)
   provide(
