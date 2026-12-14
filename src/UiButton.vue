@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { UiButtonHost } from '@uninterface/uninterface/backend'
   import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
@@ -45,7 +46,9 @@
   const number = stepAction ? numberInput : undefined
 </script>
 <template>
-  <span
+  <UiButtonHost
+    :status="loading ? loadingLabel : ''"
+    status-class="sr-only nuxt-button-status"
     :class="number && stepAction ? number.ui[stepAction]() : 'nuxt-button-host'"
     :data-slot="number ? stepAction : undefined"
     :data-ui-button-width="buttonWidth()"
@@ -116,12 +119,5 @@
         <slot />
       </span>
     </UButton>
-    <span
-      class="sr-only nuxt-button-status"
-      role="status"
-      aria-live="polite"
-    >
-      {{ loading ? loadingLabel : '' }}
-    </span>
-  </span>
+  </UiButtonHost>
 </template>

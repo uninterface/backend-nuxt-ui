@@ -172,8 +172,8 @@ keyboard focus outline are independent of this shadow setting.
 - `--spacing` participates in Tailwind spacing and the adapter's layout gaps,
   content insets and navbar spacing. Changing it is broad, not a dedicated
   compact-control strategy. Check actual controls and content before adopting it.
-- The adapter explicitly maps Uninterface colors and all six button variants.
-  Native defaults cannot override those semantic requests. Danger maps to error.
+- The adapter explicitly maps Uninterface colors and all six ordinary button variants.
+  Native defaults cannot override those semantic requests. Danger maps to error. `UiToggleButton` uses native Toggle presentation with the requested pressed color.
 - Custom build-time tokens/classes require rebuilding. CSS variable changes can
   affect live presentation, but arbitrary runtime preset switching and independent
   themes for multiple apps in one document are not supported guarantees.

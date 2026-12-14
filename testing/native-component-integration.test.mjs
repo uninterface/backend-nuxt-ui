@@ -3,6 +3,28 @@ import assert from 'node:assert/strict'
 import { withBuiltDomFixture } from '@uninterface/testing/jsdom'
 import { build } from './fixture-build.mjs'
 
+test('native group joins framed toggles and actions while standalone toggles keep their defaults', () =>
+  withBuiltDomFixture(
+    build,
+    new URL('./fixtures/buttons.ts', import.meta.url),
+    async ({ mountToggleGroup }) => {
+      const example = await mountToggleGroup()
+      try {
+        const [grouped, action, standalone] =
+          example.host.querySelectorAll('button')
+        for (const pressed of [false, true]) {
+          if (pressed) await example.press()
+          assert.equal(grouped.getAttribute('aria-pressed'), String(pressed))
+          assert.ok(grouped.classList.contains('ring'))
+          assert.ok(action.classList.contains('ring'))
+          assert.equal(standalone.classList.contains('ring'), false)
+        }
+      } finally {
+        example.dispose()
+      }
+    },
+  ))
+
 test('native button variants and indicators follow the declared treatments', () =>
   withBuiltDomFixture(
     build,

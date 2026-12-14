@@ -3276,3 +3276,30 @@ body,
 .nuxt-ui-tree .ui-tree-status {
   margin-block-end: 0.5em;
 }
+
+/* A display-only toggle keeps its native state colors without hover feedback. */
+.nuxt-toggle-button[data-ui-readonly] {
+  pointer-events: none;
+}
+
+/* Keep joined buttons together with local scrolling at narrow widths. */
+.nuxt-button-group {
+  position: relative;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.nuxt-button-group > [data-orientation] {
+  display: inline-flex;
+  vertical-align: top;
+}
+.nuxt-button-group > [data-orientation='vertical'] {
+  align-items: stretch;
+}
+.nuxt-button-group .nuxt-button {
+  justify-content: center;
+}
+.nuxt-button-group .nuxt-button:focus-visible {
+  outline-offset: -3px;
+}

@@ -41,6 +41,10 @@ input behavior.
 
 ### Buttons
 
+`UiButtonGroup` uses UFieldGroup. Supply a localized `aria-label` for the group. Its buttons keep independent focus, loading and activation. Both orientations support mixed actions and toggles. The group owns button widths and scrolls locally if its contents exceed the available width.
+
+`UiToggleButton` uses the [Nuxt UI Toggle](https://ui.nuxt.com/docs/components/toggle) with a controlled model. Standalone toggles keep the native neutral ghost and pressed soft defaults. In a field group, outline at rest and subtle when pressed keep the joined edges visible in both states. Explicit color maps to `activeColor`. A surrounding field retains its own input ID and validation. Read-only indicators keep their state visible and skip Tab navigation.
+
 Filled, outline, soft, and text map to native solid, outline, soft, and ghost. Neutral uses
 an outline with neutral resting tokens and native semantic interaction states. Danger maps
 to native error.

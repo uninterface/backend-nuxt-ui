@@ -2,11 +2,43 @@ import { createUiApplication } from '@uninterface/uninterface/setup'
 import { h, nextTick, reactive } from 'vue'
 import {
   UiButton,
+  UiButtonGroup,
   UiStrategy,
+  UiToggleButton,
   uiButtonVariant,
   uiButtonVariantQuery,
   type UiButtonVariant,
 } from '@uninterface/uninterface'
+
+export async function mountToggleGroup() {
+  const host = document.createElement('div')
+  document.body.append(host)
+  const state = reactive({ pressed: false })
+  const toggle = () =>
+    h(UiToggleButton, { modelValue: state.pressed }, () => 'Bold')
+  const app = createUiApplication({
+    render: () => [
+      h(UiButtonGroup, { 'aria-label': 'Formatting' }, () => [
+        toggle(),
+        h(UiButton, { variant: 'neutral' }, () => 'Clear formatting'),
+      ]),
+      toggle(),
+    ],
+  })
+  await app.ui.ready
+  app.mount(host)
+  return {
+    host,
+    async press() {
+      state.pressed = true
+      await nextTick()
+    },
+    dispose() {
+      app.unmount()
+      host.remove()
+    },
+  }
+}
 
 // A consumer exercising runtime bindings, including invalid JavaScript callers.
 export async function mountButton(

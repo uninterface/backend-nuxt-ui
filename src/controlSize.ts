@@ -30,6 +30,7 @@ const names = {
   UiRadioGroup: 'radioGroup',
   UiSegmentedSelect: 'radioGroup',
   UiButton: 'button',
+  UiToggleButton: 'toggle',
   UiBadge: 'badge',
   UiTree: 'tree',
   UiUploadRegion: 'fileUpload',

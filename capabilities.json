@@ -33,6 +33,8 @@
     "layout.scroll.v1",
     "button.color.v1",
     "button.variant.v1",
+    "button.group.v1",
+    "button.toggle.v1",
     "button.loading.v1",
     "form.reset.v1",
     "layout.align.v1",
