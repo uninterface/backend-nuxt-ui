@@ -154,6 +154,15 @@
   min-height: 0;
 }
 
+/* CSS Text permits breaks between many CJK characters, so min-content
+   can fit just one character. Use max-content for standalone actions
+   in scrollable rows to keep their captions together.
+   https://www.w3.org/TR/css-text-3/#line-breaking
+   https://www.w3.org/TR/css-sizing-3/#intrinsic-sizes */
+.nuxt-layout-scrolling-content > .nuxt-button-host:only-child {
+  min-inline-size: max-content;
+}
+
 .nuxt-region-host {
   box-sizing: border-box;
   display: grid;

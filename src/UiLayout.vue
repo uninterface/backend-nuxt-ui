@@ -7,6 +7,7 @@
   import { computed, type CSSProperties } from 'vue'
   import {
     flowSpacerItemStyle,
+    layoutGridTracks,
     flowSpacerLayoutStyle,
     useUiFlowSpacerWrap,
     startEndLayoutItemStyle,
@@ -39,23 +40,19 @@
         ...boundary,
         edge: boundary.first === key ? 'after' : 'before',
       }))
+  function isScrollingContent(index: number) {
+    const { direction, division, scroll, wrap } = props.binding
+    return (
+      direction === 'horizontal' &&
+      !wrap &&
+      (scroll === 'horizontal' || scroll === 'both') &&
+      (division === 'content' ||
+        (typeof division !== 'string' && division[index] === 'content'))
+    )
+  }
   const style = computed<CSSProperties>(() => {
     const b = props.binding
-    // Content rows retain their intrinsic height in a bounded scrollport.
-    // `auto` may shrink toward the allocation wrapper's zero minimum height.
-    const contentTrack = b.direction === 'vertical' ? 'max-content' : 'auto'
-    const shares =
-      b.division === 'content'
-        ? b.items.map(() => contentTrack)
-        : b.division === 'equal'
-          ? b.items.map(() => 'minmax(0, 1fr)')
-          : b.division.map((value, index) =>
-              b.resizeSizes?.[b.items[index]!] !== undefined
-                ? `${b.resizeSizes[b.items[index]!]!}px`
-                : value === 'content'
-                  ? contentTrack
-                  : `minmax(0, ${value}fr)`,
-            )
+    const shares = layoutGridTracks(b)
     const tracks = shares.flatMap((share, index) => {
       if (index === b.items.length - 1) return [share]
       if (boundaryAfter(b.items[index]!))
@@ -127,7 +124,7 @@
     "
   >
     <template
-      v-for="key in binding.items"
+      v-for="(key, index) in binding.items"
       :key="key"
     >
       <component
@@ -135,6 +132,7 @@
         :id="itemId(key)"
         v-ui-z-part="binding.zItems?.[key]"
         class="nuxt-layout-item"
+        :class="{ 'nuxt-layout-scrolling-content': isScrollingContent(index) }"
         :data-layout-region="binding.framing ? key : undefined"
         :data-raised="binding.framing?.regions[key]?.raised || undefined"
         :data-ui-flow-spacer="binding.spacers?.includes(key) || undefined"
