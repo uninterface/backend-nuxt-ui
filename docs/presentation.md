@@ -45,6 +45,9 @@ input behavior.
 
 `UiToggleButton` uses the [Nuxt UI Toggle](https://ui.nuxt.com/docs/components/toggle) with a controlled model. Standalone toggles keep the native neutral ghost and pressed soft defaults. In a field group, outline at rest and subtle when pressed keep the joined edges visible in both states. Explicit color maps to `activeColor`. A surrounding field retains its own input ID and validation. Read-only indicators keep their state visible and skip Tab navigation.
 
+On icon-only actions and toggles, the native loading icon replaces the artwork in the
+center of the button. It scales down to fit a small button without resizing the control.
+
 Filled, outline, soft, and text map to native solid, outline, soft, and ghost. Neutral uses
 an outline with neutral resting tokens and native semantic interaction states. Danger maps
 to native error.

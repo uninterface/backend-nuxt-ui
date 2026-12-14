@@ -50,7 +50,7 @@
   align-items: center;
   justify-content: center;
 }
-.nuxt-button[data-ui-button-variant='icon'] {
+.nuxt-button:has(> .nuxt-button-label-hidden) {
   justify-content: center;
 }
 .nuxt-button[data-ui-button-variant='icon']:has(
@@ -58,24 +58,24 @@
   ) {
   min-inline-size: min-content;
 }
-.nuxt-button[data-ui-button-variant='icon'][aria-busy='true']:has(
-    > .nuxt-button-icon [data-ui-icon-sized]
-  ) {
+/* Icon-only collection actions can use other variants. Preserve the artwork's
+   box even when the native loading icon is larger than the artwork. */
+.nuxt-button[aria-busy='true']:has(> .nuxt-button-label-hidden) {
   position: relative;
 }
-.nuxt-button[data-ui-button-variant='icon'][aria-busy='true']
+.nuxt-button[aria-busy='true']:has(> .nuxt-button-label-hidden)
   > .nuxt-button-icon {
   visibility: hidden;
 }
-.nuxt-button[data-ui-button-variant='icon'][aria-busy='true']
-  > .nuxt-button-icon:not(:has([data-ui-icon-sized])) {
-  display: none;
-}
-.nuxt-button[data-ui-button-variant='icon']:has(
-    > .nuxt-button-icon [data-ui-icon-sized]
-  )
+.nuxt-button[aria-busy='true']:has(> .nuxt-button-label-hidden)
   > [data-slot='leadingIcon'] {
   position: absolute;
+  /* A small explicit icon or a narrow glyph can leave less than one spinner
+     width. Keep the native size where it fits and the rotation square. */
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
 }
 .nuxt-button-status,
 .nuxt-button-label-hidden {
