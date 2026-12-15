@@ -81,8 +81,8 @@ test('breadcrumbs retain native link, label, current and separator themes with a
         )
         const rules = [
           /a\[href\] \{[^}]+\}/,
-          /\[data-uninterface-breadcrumbs\] > \[data-slot='list'\] \{[^}]+\}/,
-          /\[data-uninterface-breadcrumbs\] a\[data-slot='link'\] \{[^}]+\}/,
+          /\[data-ui-breadcrumbs\] > \[data-slot='list'\] \{[^}]+\}/,
+          /\[data-ui-breadcrumbs\] a\[data-slot='link'\] \{[^}]+\}/,
         ].map((pattern) => {
           const rule = baseline.match(pattern)?.[0]
           assert.ok(rule, String(pattern))

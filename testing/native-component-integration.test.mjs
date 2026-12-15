@@ -85,7 +85,7 @@ test('segmented fields keep native radio slots and field spacing', () =>
       const field = fixture.host.querySelector(
         '[data-alignment-field=segments]',
       )
-      const editor = field.querySelector('[data-uninterface-segmented-select]')
+      const editor = field.querySelector('[data-ui-segmented-select]')
       await fixture.update({ labels: 'show', size: 1, tall: true, help: true })
       try {
         const items = editor.querySelectorAll('[data-slot=item]')

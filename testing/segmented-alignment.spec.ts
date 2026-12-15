@@ -27,9 +27,7 @@ test('Nuxt beside segmented label follows the first caption row', async ({
   const field = page.locator('[data-alignment-field=segments]')
   const label = field.locator(':scope > [data-slot=wrapper] [data-slot=label]')
   const caption = field
-    .locator(
-      '[data-uninterface-segmented-select] [data-slot=item] [data-slot=label]',
-    )
+    .locator('[data-ui-segmented-select] [data-slot=item] [data-slot=label]')
     .first()
   for (const direction of ['ltr', 'rtl']) {
     await page.evaluate((dir) => {

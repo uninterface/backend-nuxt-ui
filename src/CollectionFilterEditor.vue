@@ -11,10 +11,7 @@
   defineExpose({ focus })
 </script>
 <template>
-  <div
-    ref="root"
-    data-ui-collection-filter-editor
-  >
+  <div ref="root">
     <slot />
   </div>
 </template>

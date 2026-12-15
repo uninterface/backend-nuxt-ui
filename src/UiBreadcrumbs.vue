@@ -29,7 +29,7 @@
 <template>
   <nav
     :aria-label="label"
-    data-uninterface-breadcrumbs
+    data-ui-breadcrumbs
     data-slot="root"
     :class="ui.root()"
   >

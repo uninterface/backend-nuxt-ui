@@ -38,7 +38,7 @@
     @update:model-value="(value) => select(Number(value))"
   >
     <template #item-label="{ item }">
-      <span :data-uninterface-key="String(item.value)">{{ item.label }}</span>
+      <span :data-ui-option-key="String(item.value)">{{ item.label }}</span>
     </template>
   </USelect>
 </template>

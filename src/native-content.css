@@ -130,12 +130,12 @@
   /* Breadcrumb's native theme relies on Preflight for undecorated anchors
      and reset list spacing; prose defaults must not fill those gaps. Keep
      this in base so application breadcrumb utilities can still override it. */
-  [data-uninterface-breadcrumbs] > [data-slot='list'] {
+  [data-ui-breadcrumbs] > [data-slot='list'] {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  [data-uninterface-breadcrumbs] a[data-slot='link'] {
+  [data-ui-breadcrumbs] a[data-slot='link'] {
     text-decoration: none;
   }
   /* UTree expects Preflight's zero list spacing. Its theme supplies the
@@ -152,13 +152,13 @@
   }
   /* Native checkable descriptions are component text, not prose. */
   .nuxt-field-editor [data-slot='description'],
-  [data-uninterface-choice-group] [data-slot='description'] {
+  [data-ui-choice-group] [data-slot='description'] {
     margin-block: 0;
   }
   /* RadioGroup table labels/descriptions are component text, not prose.
      Retain native slot spacing and allow configured utilities to override. */
-  [data-uninterface-segmented-select] p[data-slot='label'],
-  [data-uninterface-segmented-select] p[data-slot='description'] {
+  [data-ui-segmented-select] p[data-slot='label'],
+  [data-ui-segmented-select] p[data-slot='description'] {
     margin-block: 0;
   }
   .nuxt-modal [data-slot='title'] {

@@ -214,7 +214,7 @@
             :class="{
               'sr-only': $slots.option && item.value?.startsWith('value:'),
             }"
-            :data-uninterface-key="
+            :data-ui-option-key="
               item.value?.startsWith('value:') ? item.value.slice(6) : undefined
             "
           >
@@ -264,7 +264,7 @@
   </span>
   <span
     :id="`${binding.id}-source-status`"
-    :data-uninterface-source-state="status.state"
+    :data-ui-source-state="status.state"
     class="sr-only nuxt-select-status"
     role="status"
     :aria-live="status.state === 'error' ? 'off' : undefined"

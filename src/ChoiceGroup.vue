@@ -45,8 +45,8 @@
       .flatMap((element) => {
         const key =
           element
-            .closest('[data-uninterface-key]')
-            ?.getAttribute('data-uninterface-key') ??
+            .closest('[data-ui-option-key]')
+            ?.getAttribute('data-ui-option-key') ??
           (element.getAttribute('value')?.startsWith('choice:')
             ? decodeURIComponent(element.getAttribute('value')!.slice(7))
             : undefined)
@@ -71,7 +71,7 @@
       )
       if (index < 0) continue
       const item = target.element.closest(
-        props.multiple ? '[data-uninterface-key]' : '[data-slot=item]',
+        props.multiple ? '[data-ui-option-key]' : '[data-slot=item]',
       )
       const help = item?.querySelector('[data-slot=description]')
       if (help) help.id = `${props.binding.id}-option-${index}-help`
@@ -111,7 +111,7 @@
     :aria-disabled="binding.disabled || undefined"
     :aria-busy="binding.validating || status.pending || undefined"
     :class="uiFocusPresentation.class"
-    data-uninterface-choice-group
+    data-ui-choice-group
     class="nuxt-choice-group space-y-2"
     @keydown.capture="keydown"
     @focusout="focusout"
@@ -158,7 +158,7 @@
       <div
         v-for="(option, index) in options"
         :key="option.key"
-        :data-uninterface-key="option.key"
+        :data-ui-option-key="option.key"
       >
         <UCheckbox
           :ui="{ base: 'nuxt-control-focus' }"
@@ -179,7 +179,6 @@
     <div
       v-for="item in retained"
       :key="item.key"
-      data-uninterface-retained
     >
       {{ item.label }}
       <template v-if="unavailableLabel">— {{ unavailableLabel }}</template>
@@ -188,7 +187,7 @@
       :id="`${binding.id}-source-status`"
       role="status"
       :aria-live="status.state === 'error' ? 'off' : undefined"
-      :data-uninterface-source-state="status.state"
+      :data-ui-source-state="status.state"
     >
       {{ status.message }}
     </div>

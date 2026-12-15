@@ -12,7 +12,6 @@
   <span
     v-if="placement || marker"
     class="indicator"
-    data-ui-indicator
     :data-placement="placement"
   >
     <slot name="host" />
