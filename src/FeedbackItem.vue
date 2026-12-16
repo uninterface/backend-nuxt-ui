@@ -45,12 +45,20 @@
     },
     { immediate: true },
   )
+  // Reka UI 2.11.0 ToastRootImpl emits escapeKeyDown for window Escape,
+  // then close if unhandled. ToastRoot maps close to the open model.
+  // Forward only the button so Core can scope Escape to the focused item.
+  // https://unpkg.com/reka-ui@2.11.0/dist/Toast/ToastRootImpl.js
+  // https://unpkg.com/reka-ui@2.11.0/dist/Toast/ToastRoot.js
+  const close = computed<(ButtonProps & { 'aria-label': string }) | false>(
+    () =>
+      props.dismissible
+        ? { 'aria-label': props.closeLabel, onClick: props.onDismissRequest }
+        : false,
+  )
   // UToast forwards the progress object to UProgress after its own value.
   // Keep the runtime override typed locally: upstream narrows the public object
   // to color/ui even though it forwards the complete object.
-  const close = computed<(ButtonProps & { 'aria-label': string }) | false>(
-    () => (props.dismissible ? { 'aria-label': props.closeLabel } : false),
-  )
   const progress = computed<
     false | Pick<ProgressProps, 'color' | 'ui' | 'modelValue'>
   >(() => {
@@ -126,11 +134,6 @@
         }"
         :color="color === 'danger' ? 'error' : (color ?? 'neutral')"
         type="background"
-        @update:open="
-          (value) => {
-            if (!value && open) onDismissRequest()
-          }
-        "
       >
         <template
           v-if="title"

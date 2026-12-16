@@ -48,27 +48,6 @@ export default function createBackendPlugins(options = {}) {
         if (
           id
             .replaceAll('\\', '/')
-            .endsWith('/reka-ui/dist/Toast/ToastRootImpl.js')
-        ) {
-          // Managed feedback owns scoped Escape; native Reka otherwise listens
-          // on the whole document, including unrelated modal/editor key events.
-          const original = 'onKeyStroke("Escape", (event) => {'
-          if (!code.includes(original))
-            throw new Error(
-              'Review Reka managed feedback keyboard integration after upgrade.',
-            )
-          return {
-            code: code.replace(
-              original,
-              original +
-                '\n if (currentElement.value?.hasAttribute("data-ui-managed-feedback")) return;',
-            ),
-            map: null,
-          }
-        }
-        if (
-          id
-            .replaceAll('\\', '/')
             .endsWith('/@nuxt/ui/dist/runtime/components/FormField.vue')
         ) {
           const declaration =

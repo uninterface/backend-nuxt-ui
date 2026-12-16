@@ -136,7 +136,7 @@
     "drawer.v1",
     "popover.v1",
     "notice.binding.v1",
-    "feedback.floating.v1",
+    "feedback.floating.v2",
     "floating.v1",
     "drawer.docked.v1",
     "drawer.resize.v1",

@@ -43,6 +43,15 @@ continue to set the button appearance.
 
 ## Toast and notification targets
 
+Both targets support `feedback.floating.v2`. The viewport follows the active
+managed modal in the application by default. A managed dialog or native
+popover opened inside a delivery delays transfer to a newer modal for the
+whole target. If the host closes first, the target and its open interaction
+return together to the previous modal or page. A covering modal alone does
+not pause expiry. Set `presentation: 'local'` at target creation to keep the
+original overlay destination. In both modes the creating scope owns the
+deliveries and their lifetime.
+
 Toasts use UToast with the generated Toaster motion. Dark toasts use `--ui-bg-elevated` and
 `--ui-border-accented`. Notifications use a native UCard with separate title and action
 regions. Both show UProgress for timed delivery. [Notification
