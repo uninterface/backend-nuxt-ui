@@ -8,11 +8,12 @@
     useUiFieldDescription,
     useUiFieldFailure,
   } from '@uninterface/uninterface/backend'
-  import type { UiChoiceGroupViewProps } from '@uninterface/uninterface/backend'
+  import type { UiThemeColor } from '@uninterface/uninterface'
+  import type { UiSegmentedSelectViewProps } from '@uninterface/uninterface/backend'
   import { useControlSize } from './controlSize'
   import URadioGroup from '@nuxt/ui/components/RadioGroup.vue'
   defineOptions({ inheritAttrs: false })
-  const props = defineProps<UiChoiceGroupViewProps>()
+  const props = defineProps<UiSegmentedSelectViewProps>()
   const emit = defineEmits<{ choose: [key: string]; blur: [] }>()
   const root = ref<HTMLElement>()
   const size = useControlSize('UiSegmentedSelect')
@@ -43,9 +44,12 @@
         .filter(Boolean)
         .join(' ') || undefined,
   )
-  const selected = computed(
-    () => props.options.find((option) => option.selected)?.key,
+  const selected = computed(() =>
+    props.options.find((option) => option.selected),
   )
+  function palette(role: UiThemeColor) {
+    return role === 'danger' ? 'error' : role
+  }
   function targets() {
     return Array.from(
       root.value?.querySelectorAll<HTMLElement>(
@@ -80,14 +84,20 @@
   defineExpose({ focus })
   // Nuxt's native list descriptions have no input association. Keep its slots
   // and theme, adding IDs and ARIA relationships on the actual Reka targets.
-  function syncDescriptions() {
+  function syncItems() {
     for (const target of targets()) {
       const index = props.options.findIndex(
         (option) => option.key === target.key,
       )
       if (index < 0) continue
       target.element.setAttribute('aria-label', props.options[index].label)
-      const item = target.element.closest('[data-slot=item]')
+      const item = target.element.closest<HTMLElement>('[data-slot=item]')
+      // RadioGroup exposes one color for the group. Each label needs its
+      // own theme token for hover and for the tint during validation.
+      item?.style.setProperty(
+        '--segment-tint',
+        `var(--ui-${palette(props.options[index].color)})`,
+      )
       const help = item?.querySelector('[data-slot=description]')
       if (help) help.id = `${props.binding.id}-option-${index}-help`
       const descriptions = optionDescription(index)
@@ -99,8 +109,8 @@
       else target.element.removeAttribute('aria-invalid')
     }
   }
-  watchPostEffect(syncDescriptions)
-  onUpdated(syncDescriptions)
+  watchPostEffect(syncItems)
+  onUpdated(syncItems)
   function optionDescription(index: number) {
     return (
       [
@@ -141,7 +151,7 @@
         :aria-describedby="describedBy"
         :aria-invalid="binding.invalid || undefined"
         :model-value="
-          selected === undefined ? '' : `choice:${encodeURIComponent(selected)}`
+          selected ? `choice:${encodeURIComponent(selected.key)}` : ''
         "
         :items="
           options.map((option) => ({
@@ -155,7 +165,8 @@
         variant="table"
         indicator="hidden"
         :size="size"
-        :color="failure ? 'error' : undefined"
+        :color="failure ? 'error' : selected && palette(selected.color)"
+        :class="{ 'segmented-invalid': failure }"
         :highlight="failure"
         :ui="{
           base: 'nuxt-control-focus absolute start-0 top-0',
@@ -198,5 +209,36 @@
   .segmented-scroll {
     max-width: 100%;
     overflow-x: auto;
+  }
+  @media (hover: hover) {
+    :deep(
+      [data-slot='item']:hover:has(
+          [data-state='unchecked']:not([data-disabled])
+        )
+    ) {
+      background-color: color-mix(
+        in oklab,
+        var(--segment-tint) 5%,
+        transparent
+      );
+    }
+  }
+  /* UFormField assigns the error role to the whole group. Keep its error
+     borders while restoring the selected item's usual ten percent tint. */
+  :deep(.segmented-invalid [data-slot='item']:has([data-state='checked'])) {
+    background-color: color-mix(in oklab, var(--segment-tint) 10%, transparent);
+  }
+  @media (forced-colors: active) {
+    /* Table mode hides the indicator and the tint can disappear. Keep the
+       checked marker inside the item's separate focus outline.
+       https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties */
+    :deep([data-slot='item']:has([data-state='checked'])::before) {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 2px solid Highlight;
+      border-radius: inherit;
+      pointer-events: none;
+    }
   }
 </style>
