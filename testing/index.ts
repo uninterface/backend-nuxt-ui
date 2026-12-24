@@ -121,7 +121,7 @@ export const uiTestAdapter: UiTestAdapter = {
   checkbox: (control) => control,
   treeCheckbox(row) {
     const control = row
-      .locator(':scope > .ui-tree-check')
+      .locator(':scope > .nuxt-ui-tree-check')
       .getByRole('checkbox', { includeHidden: true })
     return { control, target: control }
   },

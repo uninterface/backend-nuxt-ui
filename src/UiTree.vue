@@ -9,7 +9,6 @@
   } from '@uninterface/uninterface/backend'
   import UTree from '@nuxt/ui/components/Tree.vue'
   import UCheckbox from '@nuxt/ui/components/Checkbox.vue'
-  import UIcon from '@nuxt/ui/components/Icon.vue'
   import { inputIdInjectionKey } from '@nuxt/ui/composables/useFormField'
   import { useAppConfig } from '#imports'
   import type { TreeItemSelectEvent, TreeItemToggleEvent } from 'reka-ui'
@@ -44,7 +43,7 @@
     children?: Entry[]
     icon?: string
     trailingIcon?: string
-    ui?: { linkTrailing: string }
+    ui: { link?: string; linkTrailing?: string }
   }
   const config = useAppConfig()
   const attrs = useAttrs()
@@ -56,7 +55,8 @@
     trailingIcon: string | undefined,
   ): Entry[] {
     return nodes.map((node) => {
-      const { key, label, disabled, expandable, expanded } = node.context
+      const { key, label, disabled, expandable, expanded, current, selected } =
+        node.context
       const emptyBranch = expandable && !node.children.length
       // Let UTree size the leaf's empty disclosure space with its native theme.
       const spacer = reserveTrailing && !expandable
@@ -76,9 +76,18 @@
             ? undefined
             : config.ui?.icons?.file,
         trailingIcon: emptyBranch || spacer ? trailingIcon : undefined,
-        ui: spacer
-          ? { linkTrailing: 'nuxt-ui-tree-trailing-spacer' }
-          : undefined,
+        ui: {
+          // Keep Reka's selection model. UTree normally gives selected links
+          // the active color and removes their hover treatment.
+          link: current
+            ? 'before:bg-elevated text-highlighted'
+            : selected
+              ? disabled || props.binding.disabled
+                ? 'before:bg-transparent text-default'
+                : 'before:bg-transparent text-default hover:text-highlighted hover:before:bg-elevated/50'
+              : undefined,
+          linkTrailing: spacer ? 'nuxt-ui-tree-trailing-spacer' : undefined,
+        },
       }
     })
   }
@@ -147,14 +156,14 @@
   >
     <div
       v-if="binding.empty"
-      class="ui-tree-empty"
+      class="nuxt-ui-tree-empty"
     >
       <slot name="empty" />
     </div>
     <div
       v-for="status in feedback"
       :key="status.key ?? ''"
-      class="ui-tree-status"
+      class="nuxt-ui-tree-status"
     >
       <slot
         name="feedback"
@@ -173,7 +182,7 @@
       :expanded="[...binding.expandedKeys]"
       :model-value="selected"
       :multiple="binding.selection === 'multiple'"
-      :as="binding.selection === 'multiple' ? { link: 'div' } : undefined"
+      :as="{ link: 'div' }"
       :disabled="binding.disabled"
       :propagate-select="false"
       :bubble-select="false"
@@ -181,16 +190,36 @@
       :on-toggle="toggle"
     >
       <template
-        v-if="$slots.icon || binding.selection === 'multiple'"
-        #item-leading="{ item, ui, expanded }"
+        v-if="$slots.icon || binding.selection !== 'none'"
+        #item-leading="{ item, ui }"
       >
         <div
-          v-if="binding.selection === 'multiple'"
-          class="ui-tree-check"
+          v-if="binding.selection !== 'none'"
+          class="nuxt-ui-tree-check"
           @mousedown.prevent
           @click.stop
         >
+          <input
+            v-if="
+              binding.selection === 'single' &&
+              binding.singleSelectionIndicator === 'radio'
+            "
+            type="radio"
+            class="nuxt-collection-radio"
+            :data-size="size"
+            data-ui-tree-check
+            aria-hidden="true"
+            tabindex="-1"
+            :checked="item.node.context.selected"
+            :disabled="
+              binding.readonly ||
+              item.node.context.disabled ||
+              !item.node.context.selectable
+            "
+            @change="check(item.key)"
+          />
           <UCheckbox
+            v-else
             data-ui-tree-check
             :size="size"
             aria-hidden="true"
@@ -220,43 +249,48 @@
             :context="item.node.context"
           />
         </span>
-        <UIcon
-          v-else
-          aria-hidden="true"
-          :name="item.icon ?? folderIcon(expanded)"
-          data-slot="linkLeadingIcon"
-          :class="ui.linkLeadingIcon()"
-        />
       </template>
       <template #item-label="{ item }">
         <span
           :data-ui-tree-key="item.node.context.key"
-          class="ui-tree-content"
+          class="nuxt-ui-tree-content"
         >
-          <span class="ui-tree-label">
+          <span class="nuxt-ui-tree-line">
+            <span class="nuxt-ui-tree-label">
+              <slot
+                :item="item.node.item"
+                :context="item.node.context"
+              >
+                {{ item.node.context.label }}
+              </slot>
+            </span>
             <slot
-              :item="item.node.item"
-              :context="item.node.context"
+              v-if="item.node.loading"
+              name="loading"
+              :id="statusId(item.node.context.key)"
+            />
+            <span
+              v-if="$slots.end"
+              :id="uid + '-end-' + encodeURIComponent(item.node.context.key)"
+              class="nuxt-ui-tree-end"
             >
-              {{ item.node.context.label }}
-            </slot>
-          </span>
-          <slot
-            v-if="item.node.loading"
-            name="loading"
-            :id="statusId(item.node.context.key)"
-          />
-          <span
-            v-if="$slots.end"
-            :id="uid + '-end-' + encodeURIComponent(item.node.context.key)"
-            class="ui-tree-end"
-          >
+              <slot
+                name="end"
+                :item="item.node.item"
+                :context="item.node.context"
+              />
+            </span>
             <slot
-              name="end"
+              name="actions"
               :item="item.node.item"
               :context="item.node.context"
             />
           </span>
+          <slot
+            name="description"
+            :item="item.node.item"
+            :context="item.node.context"
+          />
         </span>
       </template>
     </UTree>

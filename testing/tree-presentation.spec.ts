@@ -20,7 +20,7 @@ test('tree field checkboxes keep their own IDs and use the row focus model', asy
   await expect(branch).toBeFocused()
   await expect(branch).toHaveAttribute('aria-checked', 'true')
   await expect(branch).toHaveAttribute('aria-expanded', 'false')
-  await expect(model).toHaveText('[]')
+  await expect(model).toHaveText('["branch"]')
   const disclosure = branch.locator('[data-slot="linkTrailing"]')
   await disclosure.click()
   const child = tree.getByRole('treeitem', { name: 'Child' })
@@ -73,8 +73,8 @@ for (const dir of ['ltr', 'rtl']) {
     const leaf = adapter.getByRole('treeitem', { name: 'Leaf' })
     const disclosure = branch.locator('[data-slot="linkTrailing"]')
     const spacer = leaf.locator('[data-slot="linkTrailing"]')
-    const branchEnd = branch.locator('.ui-tree-end')
-    const leafEnd = leaf.locator('.ui-tree-end')
+    const branchEnd = branch.locator('.nuxt-ui-tree-end')
+    const leafEnd = leaf.locator('.nuxt-ui-tree-end')
     await expect(leafEnd).toHaveText('8')
     await expect(leafEnd).toHaveCSS('white-space', 'nowrap')
     await expect(spacer).toHaveCSS('visibility', 'hidden')
@@ -95,7 +95,8 @@ for (const dir of ['ltr', 'rtl']) {
       )
       expect(branchBounds.x + branchBounds.width).toBeLessThan(trailingBounds.x)
     }
-    await expect(branch.locator('[data-slot="linkLeadingIcon"]')).toBeVisible()
+    await expect(branch.locator('[data-slot="linkLeadingIcon"]')).toHaveCount(0)
+    await expect(branch.locator('[role="checkbox"]')).toBeVisible()
     await expect(branch).toHaveAttribute('aria-expanded', 'false')
     if (hasTouch) await disclosure.tap()
     else await disclosure.click()
@@ -147,17 +148,17 @@ for (const dir of ['ltr', 'rtl']) {
     await expect(
       disclosure.locator('[data-slot="linkTrailingIcon"]'),
     ).toHaveClass((await nativeIcon.getAttribute('class'))!)
-    const label = branch.getByText('Branch', { exact: true })
-    if (hasTouch) await label.tap()
-    else await label.click()
+    const checkbox = branch.locator('[role="checkbox"]')
+    if (hasTouch) await checkbox.tap()
+    else await checkbox.click()
     await expect(branch).toHaveAttribute('aria-selected', 'true')
     await expect(branch).toHaveAttribute('aria-expanded', 'true')
     if (hasTouch) await disclosure.tap()
     else await disclosure.click()
     await expect(branch).toHaveAttribute('aria-expanded', 'false')
     await expect(branch).toHaveAttribute('aria-selected', 'true')
-    if (hasTouch) await label.tap()
-    else await label.click()
+    if (hasTouch) await checkbox.tap()
+    else await checkbox.click()
     await expect(branch).toHaveAttribute('aria-expanded', 'false')
     await expect(branch).toHaveAttribute('aria-selected', 'false')
   })
@@ -170,7 +171,7 @@ test('a leaf-only tree uses the full row width for end content', async ({
   const tree = page.getByRole('tree', { name: 'Adapter tree' })
   const leaf = tree.getByRole('treeitem', { name: 'Leaf' })
   await expect(leaf.locator('[data-slot="linkTrailing"]')).toHaveCount(0)
-  const inset = await leaf.locator('.ui-tree-end').evaluate((end) => {
+  const inset = await leaf.locator('.nuxt-ui-tree-end').evaluate((end) => {
     const row = end.closest('[role=treeitem]')!
     return (
       row.getBoundingClientRect().right -
@@ -190,11 +191,12 @@ test('the load error event preserves the Error and branch key for application re
   await branch.press('ArrowRight')
   const errors = page.getByRole('status', { name: 'Load errors' })
   await expect(errors).toHaveText('TypeError: branch')
-  await expect(page.getByRole('button', { name: /Retry/ })).toHaveCount(0)
+  await expect(branch.getByRole('button', { name: 'Retry' })).toBeVisible()
   await expect(page.getByText('Entries could not be loaded.')).toHaveCount(0)
   await page.getByRole('button', { name: 'Reload branch' }).click()
   await expect(tree.getByRole('treeitem', { name: 'Child' })).toBeVisible()
   await expect(errors).toHaveText('TypeError: branch')
+  await expect(branch.getByRole('button', { name: 'Retry' })).toHaveCount(0)
 })
 
 test('a supplied empty root displays one collection empty state', async ({

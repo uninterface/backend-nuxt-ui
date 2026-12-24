@@ -3225,16 +3225,85 @@ body,
   display: none;
 }
 
-:where(.nuxt-ui-tree [data-slot='linkLabel']):has(> .ui-tree-content) {
+/* Keep UTree's leading and trailing slots aligned with the label. */
+.nuxt-ui-tree [data-slot='linkLabel'] {
   flex: 1;
   min-inline-size: 0;
+  overflow: visible;
 }
-.nuxt-ui-tree .ui-tree-content {
+.nuxt-ui-tree [data-slot='link']:has([data-ui-tree-controls='description']) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  row-gap: 0;
+}
+.nuxt-ui-tree
+  [data-slot='link']:has(.nuxt-ui-tree-check + [data-slot='linkLeadingIcon']) {
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+}
+.nuxt-ui-tree
+  [data-slot='link']:has([data-ui-tree-controls='description'])
+  > [data-slot='linkLabel'] {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 1 / span 2;
+  grid-column: -3;
+}
+.nuxt-ui-tree [data-slot='linkTrailing'] {
+  grid-column: -2;
+  grid-row: 1;
+}
+.nuxt-ui-tree-content {
+  display: contents;
+}
+.nuxt-ui-tree-line {
   display: flex;
-  align-items: center;
   gap: 0.5em;
+  align-items: center;
+  min-inline-size: 0;
 }
-.nuxt-ui-tree .ui-tree-label {
+.nuxt-ui-tree [data-ui-tree-controls='description'] {
+  color: var(--ui-text-muted);
+  font-size: 0.875em;
+  padding-block: 0.25rem;
+}
+.nuxt-ui-tree [data-ui-tree-controls='description'] {
+  display: block;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.nuxt-ui-tree [data-ui-tree-field] {
+  color: var(--ui-text);
+}
+.nuxt-ui-tree [data-ui-tree-field-label] {
+  color: var(--ui-text-muted);
+}
+.nuxt-ui-tree [data-ui-tree-controls='actions'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25em;
+  flex: none;
+}
+.nuxt-ui-tree [data-ui-tree-controls='actions']:empty {
+  display: none;
+}
+.nuxt-ui-tree button[data-ui-tree-details] {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  color: inherit;
+}
+.nuxt-ui-tree [data-ui-tree-primary] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nuxt-ui-tree .nuxt-ui-tree-label {
   flex: 1 1 auto;
   min-inline-size: 0;
   overflow: hidden;
@@ -3242,10 +3311,10 @@ body,
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.nuxt-ui-tree .ui-tree-end:empty {
+.nuxt-ui-tree .nuxt-ui-tree-end:empty {
   display: none;
 }
-.nuxt-ui-tree .ui-tree-end {
+.nuxt-ui-tree .nuxt-ui-tree-end {
   flex: none;
   margin-inline-start: auto;
   text-align: end;
@@ -3256,7 +3325,9 @@ body,
   pointer-events: none;
 }
 .nuxt-ui-tree
-  [role='treeitem']:not(:has(.ui-tree-end))
+  [role='treeitem']:not(
+    :has(.nuxt-ui-tree-end, [data-ui-tree-controls='actions']:not(:empty))
+  )
   > .nuxt-ui-tree-trailing-spacer {
   display: none;
 }
@@ -3278,11 +3349,63 @@ body,
   transform: translate(-50%, -50%);
   content: '';
 }
-.nuxt-ui-tree .ui-tree-check {
+/* URadioGroup owns navigation across its items. Keep navigation with
+   the tree or table and use Nuxt's control sizes and primary color. */
+.nuxt-collection-radio {
+  --nuxt-radio-size: 1rem;
+  --nuxt-radio-dot: 0.375rem;
+  inline-size: var(--nuxt-radio-size);
+  block-size: var(--nuxt-radio-size);
+  vertical-align: middle;
+}
+.nuxt-collection-radio[data-size='xs'] {
+  --nuxt-radio-size: 0.75rem;
+  --nuxt-radio-dot: 0.25rem;
+}
+.nuxt-collection-radio[data-size='sm'] {
+  --nuxt-radio-size: 0.875rem;
+  --nuxt-radio-dot: 0.25rem;
+}
+.nuxt-collection-radio[data-size='lg'] {
+  --nuxt-radio-size: 1.125rem;
+}
+.nuxt-collection-radio[data-size='xl'] {
+  --nuxt-radio-size: 1.25rem;
+  --nuxt-radio-dot: 0.5rem;
+}
+@media (forced-colors: none) {
+  .nuxt-collection-radio {
+    appearance: none;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--ui-border-accented);
+  }
+  .nuxt-collection-radio:checked {
+    background-color: var(--ui-primary);
+    box-shadow: none;
+    display: inline-grid;
+    place-items: center;
+  }
+  .nuxt-collection-radio:checked::after {
+    content: '';
+    inline-size: var(--nuxt-radio-dot);
+    block-size: var(--nuxt-radio-dot);
+    border-radius: 50%;
+    background-color: var(--ui-bg);
+  }
+  .nuxt-collection-radio:focus-visible {
+    outline: 2px solid var(--ui-primary);
+    outline-offset: 2px;
+  }
+  .nuxt-collection-radio:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+  }
+}
+.nuxt-ui-tree .nuxt-ui-tree-check {
   display: inline-flex;
   flex: none;
 }
-.nuxt-ui-tree .ui-tree-status {
+.nuxt-ui-tree .nuxt-ui-tree-status {
   margin-block-end: 0.5em;
 }
 
@@ -3311,4 +3434,25 @@ body,
 }
 .nuxt-button-group .nuxt-button:focus-visible {
   outline-offset: -3px;
+}
+
+.nuxt-ui-tree-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline-start: min(calc(var(--nuxt-ui-tree-level) * 1rem), 40%);
+  overflow-wrap: anywhere;
+}
+.nuxt-ui-tree-cell > .nuxt-ui-tree-branch-space {
+  flex: 0 0 1.5rem;
+}
+
+.nuxt-ui-tree-cell[aria-current],
+.nuxt-ui-tree [data-ui-tree-primary][aria-current] {
+  text-decoration: underline double;
+  text-underline-offset: 0.2em;
+}
+[data-ui-collection-row][aria-current='true'] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }

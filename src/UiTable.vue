@@ -77,15 +77,34 @@
             'onUpdate:modelValue': (value: unknown) =>
               props.selectPage(value === true),
           })
-        : props.selectPageLabel,
+        : h('span', { class: 'sr-only' }, props.selectionLabel),
     cell: ({ row }) =>
-      h(UCheckbox, {
-        'aria-label': row.original.selectLabel,
-        modelValue: row.original.context.selected,
-        disabled: !row.original.context.selectable,
-        'onUpdate:modelValue': (value: unknown) =>
-          row.original.context.requestSelected(value === true),
-      }),
+      row.original.radio
+        ? h('input', {
+            type: 'radio',
+            class: 'nuxt-collection-radio',
+            'aria-label': row.original.selectLabel,
+            checked: row.original.context.selected,
+            'aria-busy': row.original.context.selectionPending || undefined,
+            disabled:
+              row.original.context.selectionPending ||
+              !row.original.context.selectable,
+            onChange: () => row.original.context.requestSelected(true),
+          })
+        : h(UCheckbox, {
+            'aria-label': row.original.selectLabel,
+            modelValue:
+              row.original.context.checkState === 'mixed'
+                ? 'indeterminate'
+                : row.original.context.checkState === 'checked' ||
+                  row.original.context.selected,
+            'aria-busy': row.original.context.selectionPending || undefined,
+            disabled:
+              row.original.context.selectionPending ||
+              !row.original.context.selectable,
+            'onUpdate:modelValue': (value: unknown) =>
+              row.original.context.requestSelected(value === true),
+          }),
   }
   const columns = computed<TableColumn<UiCollectionRow>[]>(() => [
     ...(props.selection === 'none' ? [] : [selectionColumn]),
@@ -247,28 +266,30 @@
       footer.setAttribute('data-collection-summary', '')
       footer.setAttribute('data-summary-status', props.dataSummary.status)
       footer.setAttribute('aria-label', props.dataSummary.label)
-      ;[...footer.querySelectorAll('tr[data-slot="tr"] > th')]
-        .slice(props.selection === 'none' ? 0 : 1)
-        .forEach((cell, index) => {
-          const column = props.columns[index]
-          if (column) {
-            const span = props.dataSummary?.labelColumnSpan ?? 1
-            ;(cell as HTMLTableCellElement).colSpan = index === 0 ? span : 1
-            ;(cell as HTMLElement).hidden = index > 0 && index < span
-            cell.setAttribute(
-              'headers',
-              (index === 0 ? props.columns.slice(0, span) : [column])
-                .map((column) => sizing.columnId(column.key))
-                .join(' '),
-            )
-            if (index === 0) {
-              ;(cell as HTMLElement).style.width =
-                span > 1 ? '' : sizing.cellStyle(column.key).width
-              ;(cell as HTMLElement).style.textAlign =
-                span > 1 ? 'start' : (column.align ?? '')
-            }
+      // UTable uses th for every footer cell. Totals are data associated
+      // with the existing column headings, including in tree tables.
+      const cells = [...footer.querySelectorAll('tr[data-slot="tr"] > th')]
+      for (const cell of cells) cell.setAttribute('role', 'cell')
+      cells.slice(props.selection === 'none' ? 0 : 1).forEach((cell, index) => {
+        const column = props.columns[index]
+        if (column) {
+          const span = props.dataSummary?.labelColumnSpan ?? 1
+          ;(cell as HTMLTableCellElement).colSpan = index === 0 ? span : 1
+          ;(cell as HTMLElement).hidden = index > 0 && index < span
+          cell.setAttribute(
+            'headers',
+            (index === 0 ? props.columns.slice(0, span) : [column])
+              .map((column) => sizing.columnId(column.key))
+              .join(' '),
+          )
+          if (index === 0) {
+            ;(cell as HTMLElement).style.width =
+              span > 1 ? '' : sizing.cellStyle(column.key).width
+            ;(cell as HTMLElement).style.textAlign =
+              span > 1 ? 'start' : (column.align ?? '')
           }
-        })
+        }
+      })
     }
     table.setAttribute('aria-label', props.label)
     table.setAttribute('aria-busy', String(props.busy))
@@ -285,7 +306,15 @@
       else header.removeAttribute('aria-sort')
     })
     const elements = [...table.querySelectorAll('tbody tr[data-slot="tr"]')]
-    props.rows.forEach((row, index) => rowRef(row.key, elements[index] ?? null))
+    props.rows.forEach((row, index) => {
+      const element = elements[index]
+      if (element) {
+        element.setAttribute('data-ui-collection-row', '')
+        if (row.context.current) element.setAttribute('aria-current', 'true')
+        else element.removeAttribute('aria-current')
+      }
+      rowRef(row.key, element ?? null)
+    })
   }
   watchPostEffect(sync)
   onMounted(sync)
