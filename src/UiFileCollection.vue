@@ -13,15 +13,24 @@
       :key="file.key"
     >
       <slot :file="file" />
-      <UButton
-        v-if="removable"
-        type="button"
-        :disabled="disabled"
-        :aria-label="`${removeLabel}: ${file.name}`"
-        @click="remove(file.key)"
+      <div
+        v-if="$slots.actions || removable"
+        data-ui-move-line
       >
-        {{ removeLabel }}
-      </UButton>
+        <UButton
+          v-if="removable"
+          type="button"
+          :disabled="disabled"
+          :aria-label="`${removeLabel}: ${file.name}`"
+          @click="remove(file.key)"
+        >
+          {{ removeLabel }}
+        </UButton>
+        <slot
+          name="actions"
+          :file="file"
+        />
+      </div>
     </li>
   </ul>
 </template>

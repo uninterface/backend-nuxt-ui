@@ -147,3 +147,9 @@ The collection view falls back to its title field. The other layouts are
 can unmount an editor. Keep drafts in the business component by record key.
 Tree pagination is outside this API. For flat cursor pages the existing
 paginator borrows the routes computed by Core's `list.control.v2`.
+
+## Manual ordering and sort priority
+
+This adapter provides `collection.reorder.v1`. It attaches the same six-dot grip to list items, card and file entries, table rows, vertical sort rules and the UTree tree item. In trees and tree tables, the node label beside the grip also starts a drag. The optional move menu uses this adapter’s button and menu controls. Set `menu: true` to group it with row actions. For files, use `move-menu`. An accent line previews an insertion gap. A tinted node denotes a transfer into that parent.
+
+Manual ordering is off by default. Set `reorder` on the collection and supply the application’s move policy. File sequences use `v-model:files` and a mode. A multi-sort panel includes the grip and move menu when two or more criteria are active. See `docs/guides/collection-reordering.md` in Core for keyboard commands, touch gestures and source requirements.

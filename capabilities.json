@@ -7,6 +7,7 @@
   },
   "provides": [
     "tree.inline.v2",
+    "collection.reorder.v1",
     "tree.table.v1",
     "tree.collection.v1",
     "field.feedback.v1",

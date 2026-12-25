@@ -3468,3 +3468,106 @@ body,
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
+
+/* Reorder participation is limited to keyed collection rows. */
+[data-ui-move-anchor] {
+  display: inline-block;
+  vertical-align: middle;
+}
+[data-ui-grabber] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  vertical-align: middle;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  color: inherit;
+}
+[data-ui-grabber]:not([data-disabled])
+  + :is([data-ui-tree-primary], [data-ui-move-label]) {
+  cursor: grab;
+}
+[data-ui-grabber][data-disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+[data-ui-move-node] > [data-ui-move-anchor]:not([data-ui-grabber]) {
+  position: absolute;
+}
+[data-ui-moving]:not([data-ui-moving='tree']) {
+  opacity: 0.6;
+}
+[data-ui-moving='tree'] {
+  outline: 1px dashed currentColor;
+  outline-offset: -1px;
+}
+[data-ui-move-invalid] {
+  outline: 2px dashed var(--ui-error);
+  outline-offset: -2px;
+}
+[data-ui-move-invalid],
+[data-ui-move-invalid] * {
+  cursor: not-allowed;
+}
+[data-ui-moving] {
+  cursor: grabbing;
+  user-select: none;
+}
+[data-ui-move-line] {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+[data-ui-move-content] {
+  flex: 1;
+  min-inline-size: 0;
+}
+[data-ui-move-indicator] {
+  position: fixed;
+  pointer-events: none;
+  background: var(--ui-primary);
+}
+[data-ui-move-indicator][hidden] {
+  display: none;
+}
+[data-ui-move-indicator][data-inside] {
+  background: color-mix(in srgb, var(--ui-primary) 16%, transparent);
+  border-radius: var(--ui-radius);
+}
+[data-ui-move-feedback] {
+  display: contents;
+}
+[data-ui-move-feedback] [role='alert'] {
+  display: block;
+}
+[data-ui-tree-key] :has(> [data-ui-move-anchor]) {
+  display: flex;
+  align-items: center;
+}
+[data-ui-tree-key] [data-ui-move-anchor] + [data-ui-tree-primary] {
+  min-inline-size: 0;
+}
+[data-ui-move-anchor]:not([data-ui-grabber]) {
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+[data-ui-grabber] {
+  flex: none;
+}
+[data-ui-move-row]:focus-visible,
+[data-ui-move-anchor]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+[data-ui-grip-heading],
+[data-ui-move-status] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

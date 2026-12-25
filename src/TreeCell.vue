@@ -15,6 +15,7 @@
 </script>
 <template>
   <div
+    data-ui-move-node
     class="nuxt-ui-tree-cell"
     :style="{ '--nuxt-ui-tree-level': depth - 1 }"
     :aria-current="current || undefined"
