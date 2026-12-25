@@ -3452,7 +3452,11 @@ body,
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding-inline-start: min(calc(var(--nuxt-ui-tree-level) * 1rem), 40%);
+  /* Match medium UTree's nested list margin (5) and item padding (1.5). */
+  padding-inline-start: min(
+    calc(var(--nuxt-ui-tree-level) * 6.5 * var(--spacing)),
+    40%
+  );
   overflow-wrap: anywhere;
 }
 .nuxt-ui-tree-cell > .nuxt-ui-tree-branch-space {
