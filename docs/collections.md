@@ -153,3 +153,23 @@ paginator borrows the routes computed by Core's `list.control.v2`.
 This adapter provides `collection.reorder.v1`. It attaches the same six-dot grip to list items, card and file entries, table rows, vertical sort rules and the UTree tree item. In trees and tree tables, the node label beside the grip also starts a drag. The optional move menu uses this adapter’s button and menu controls. Set `menu: true` to group it with row actions. For files, use `move-menu`. An accent line previews an insertion gap. A tinted node denotes a transfer into that parent.
 
 Manual ordering is off by default. Set `reorder` on the collection and supply the application’s move policy. File sequences use `v-model:files` and a mode. A multi-sort panel includes the grip and move menu when two or more criteria are active. See `docs/guides/collection-reordering.md` in Core for keyboard commands, touch gestures and source requirements.
+
+## Return to the same record
+
+This adapter provides `collection.reading-position.v1` for connected
+lists, tables and cards. Use a bounded, full-height collection for
+automatic vertical recovery. With a Core version providing
+`control.restoration.v1`, pass the owner's keyed connector to the list
+factory. Keep the same binding across table and card presentations.
+Test Back with enough rows to scroll, including a missing record and a
+narrow layout. Scroll with the wheel or PageDown during lookup and
+loading. If the list has a lifetime, deactivate it before the reply.
+Try Back with a Vue `KeepAlive` table and with a newly mounted view.
+Let the lifetime and view return in each order. Once both are active
+and rows are measurable, check the visible key and offset below the
+header, including after another remount. A reset to the top must never
+replace the saved position. New input stops correction. Recovery leaves
+focus alone and needs no read for an already accepted window. A later
+explicit replay can use a saved position again. For cached visits report
+successful router pushes to the history adapter subscription. Window
+scroll remains with the router.
