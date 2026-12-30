@@ -67,3 +67,8 @@ declare module '#build/ui/toaster' {
   const theme: any
   export default theme
 }
+
+declare module '#build/ui/select' {
+  const theme: Record<string, unknown>
+  export default theme
+}

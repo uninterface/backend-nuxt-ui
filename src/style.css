@@ -3575,3 +3575,63 @@ body,
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+.nuxt-tabs-with-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+.nuxt-tab-commands {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.nuxt-tab-picker {
+  position: relative;
+  min-width: 0;
+}
+.nuxt-tab-picker > select {
+  width: 100%;
+  appearance: none;
+  text-overflow: ellipsis;
+}
+.nuxt-tab-picker > span {
+  pointer-events: none;
+}
+.nuxt-tabs [role='tablist'] {
+  max-width: 100%;
+  overflow: auto;
+  justify-content: flex-start;
+}
+.nuxt-tabs [role='tab'] {
+  flex: none;
+  white-space: nowrap;
+}
+
+.nuxt-tabs [role='tab'].nuxt-tab-closable {
+  padding-inline-end: 2.25rem;
+  min-block-size: 2rem;
+}
+.nuxt-tabs:has(> .nuxt-tab-buttons) {
+  position: relative;
+}
+.nuxt-tab-buttons {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.nuxt-tab-buttons > div {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.nuxt-tab-buttons > div > button {
+  pointer-events: auto;
+  margin-inline-end: 0.25rem;
+}
+.nuxt-tab-buttons .nuxt-selected-close {
+  color: var(--ui-text-inverted);
+}

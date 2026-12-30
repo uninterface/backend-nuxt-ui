@@ -35,6 +35,9 @@
     active.value = true
   })
   const inline = computed(() => props.binding.mode === 'inline')
+  // Internal composite controls bind context handlers directly to their
+  // existing keyboard targets without changing the host's semantics.
+  defineExpose({ hostBindings })
 </script>
 <template>
   <div
