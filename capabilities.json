@@ -134,6 +134,7 @@
     "paginator.jumper.v1",
     "collection.view.v3",
     "collection.reading-position.v1",
+    "collection.context-menu.v1",
     "collection.footer.v1",
     "collection.header.v1",
     "loading.indicator.v1",

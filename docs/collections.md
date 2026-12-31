@@ -173,3 +173,33 @@ focus alone and needs no read for an already accepted window. A later
 explicit replay can use a saved position again. For cached visits report
 successful router pushes to the history adapter subscription. Window
 scroll remains with the router.
+
+## Record context menus
+
+This adapter supports `collection.context-menu.v1` with `menu.v2`.
+In a list, table, card view, tree or tree table, render a popup `UiMenu`
+in `#contextMenu` with an entry control and a record-specific accessible
+name. Omit its host. The UButton and dropdown menu provide the visible
+More action and the same commands on right-click, Shift+F10, the Context
+Menu key and touch and hold on passive content. Use a synchronous `v-if`
+to omit the menu. Opening loads idle entries and leaves selection intact.
+The optional `fieldKey` identifies a declared field. More opens record
+commands. A condition that excludes a particular field consumes that
+request without loading. Other fields and More remain available. To
+suppress an otherwise empty card footer, put the condition on the direct
+slot content. Native controls and nested menus keep their own interaction.
+
+On a draggable item or tree label, hold and release to open the menu.
+Moving after the hold starts a drag. On a menu-only target the menu
+opens during the hold and stays open on release. In both cases, Escape
+or replacing the target can interrupt the press even before the hold
+begins. Lifting after that interruption leaves the record untouched.
+A new tap works immediately. Touch behavior also depends on platform
+text selection and system gestures.
+
+With `#contextMenu`, leave `reorder.menu` off. Adding a second menu
+after mounting reports a configuration error and keeps the existing
+menu choice. To offer moves in your own menu, include entries from
+`moveCommands.entries` and forward chosen move keys to
+`moveCommands.activate`. Use the same commands in record actions
+when a record omits its menu.

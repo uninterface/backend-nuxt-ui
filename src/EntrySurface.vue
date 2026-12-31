@@ -72,25 +72,27 @@
       : props.anchor
   })
   function keyboard(event: KeyboardEvent) {
-    // Reka Escape normally closes the entire tree; Uninterface closes one branch.
-    if (props.sub && event.key === 'Escape') {
-      // An open child trigger owns its own Escape, even when it is inside this
-      // surface. Let it close the deeper branch without collapsing this one.
-      if (
-        (event.target as HTMLElement).closest(
-          '[data-entry-key][aria-expanded="true"]',
-        )
-      )
-        return
-      event.preventDefault()
-      event.stopImmediatePropagation()
+    if (event.key !== 'Escape' || props.inline) return
+    const child = (event.target as HTMLElement).closest(
+      '[data-entry-key][aria-expanded]',
+    )
+    // An open child trigger handles its own Escape in EntryBranch.
+    if (child?.getAttribute('aria-expanded') === 'true') return
+    // Reka UI 2.11 keeps MenuSubContent mounted during its exit animation.
+    // A second Escape on the collapsed trigger can still reach the child's
+    // window listener, which closes the root without restoring host focus.
+    // https://github.com/unovue/reka-ui/blob/v2.11.0/packages/core/src/Menu/MenuSubContent.vue
+    if (!props.sub && !child) return
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    if (props.sub) {
       const trigger = document.getElementById(
         (event.currentTarget as HTMLElement)?.getAttribute('aria-labelledby') ??
           '',
       )
       emit('close')
       nextTick(() => trigger?.focus())
-    }
+    } else emit('close')
   }
 </script>
 <template>

@@ -23,6 +23,7 @@
   }>()
   const { host, id, anchor, point, hostBindings, activated, close } =
     useUiMenuView(() => props.binding, emit, {
+      recordMenuExclude: '[role="treeitem"] > [data-slot="linkTrailing"]',
       contextTriggerClass: uiFocusPresentation.class,
       nativeInteraction: (event) => !event || event.key !== 'Tab',
     })

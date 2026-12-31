@@ -216,6 +216,7 @@
               ? h(
                   'div',
                   {
+                    'data-ui-menu-field': column.menuField,
                     ref: sizing.contentRef(key, row.original.key),
                     class: 'nuxt-table-cell-content',
                     style: sizing.contentStyle(key),
